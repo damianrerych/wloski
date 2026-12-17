@@ -53,19 +53,16 @@ p{margin:6px 0}
 .chip.green{background:var(--green-soft);color:var(--green)} .chip.gold{background:var(--gold-soft);color:var(--gold)}
 .chip.red{background:var(--red-soft);color:var(--red)} .chip.blue{background:var(--blue-soft);color:var(--blue)}
 .chip.accent{background:var(--accent-soft);color:var(--accent)}
+button.chip{border:0;cursor:pointer}
 input[type=text],input[type=number],input[type=time],textarea,select{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;outline:none}
 input:focus,textarea:focus{border-color:var(--accent)}
 textarea{min-height:120px;resize:vertical;font-size:15px}
 label.lbl{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px;font-weight:600}
-
-/* Tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
 .tabbar .in{display:flex;max-width:560px;width:100%}
 .tabbar button{flex:1;appearance:none;border:0;background:none;padding:9px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer}
 .tabbar button .i{font-size:22px;line-height:1;filter:grayscale(1);opacity:.75}
 .tabbar button.on{color:var(--accent)} .tabbar button.on .i{filter:none;opacity:1}
-
-/* Home */
 .hero{display:flex;gap:16px;align-items:center}
 .ring{width:108px;height:108px;flex:none;position:relative}
 .ring svg{transform:rotate(-90deg)}
@@ -81,13 +78,11 @@ label.lbl{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px;font
 .quick button span{font-size:13px;color:var(--muted)}
 .phrase{background:linear-gradient(135deg,var(--accent),#A8432F);color:#fff;border:0}
 .phrase .it{font-family:var(--serif);font-size:21px;margin:6px 0}
-
-/* Session */
 .sess-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;flex:1}
 .bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .4s}
 .ex{min-height:58vh;display:flex;flex-direction:column}
-.ex .kind{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kind{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .prompt{font-family:var(--serif);font-size:30px;line-height:1.2;margin:14px 0 6px;word-break:break-word}
 .prompt.md{font-size:24px}
 .sub{color:var(--muted);font-size:16px}
@@ -111,20 +106,18 @@ label.lbl{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px;font
 .w-ok{color:var(--green);font-weight:700} .w-bad{color:var(--red);font-weight:700;text-decoration:underline wavy}
 .score{font-family:var(--serif);font-size:34px;font-weight:700}
 .footer-actions{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:10px}
-.tools{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.tools{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap}
 .linkbtn{appearance:none;border:0;background:none;color:var(--muted);font-size:14px;font-weight:600;padding:6px 0;cursor:pointer}
 .clock{display:block;margin:6px auto}
 .hint{font-size:13px;color:var(--muted);margin-top:8px}
-
-/* Library */
 .topic{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .topic:last-child{border-bottom:0}
-.topic .em{font-size:26px;width:40px;text-align:center}
+.topic .em{font-size:26px;width:40px;text-align:center;flex:none}
 .prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px;display:flex}
 .prog i{display:block;height:100%}
 .list-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list-item:last-child{border-bottom:0}
-.notes h2{font-size:18px;margin:12px 0 6px} .notes ul{padding-left:20px;margin:6px 0} .notes li{margin:3px 0}
+.notes h2{font-size:18px;margin:14px 0 6px;color:var(--accent)} .notes ul{padding-left:20px;margin:6px 0} .notes li{margin:4px 0}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .thumbs img,.thumbs .pdf{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer}
 .seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px}
@@ -135,15 +128,24 @@ label.lbl{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px;font
 .toggle span{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s;cursor:pointer}
 .toggle span:before{content:"";position:absolute;width:27px;height:27px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .toggle input:checked+span{background:var(--green)} .toggle input:checked+span:before{transform:translateX(20px)}
-
-/* Stats */
+.pick{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.pick:last-child{border-bottom:0}
+.pick .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;font-weight:800}
+.pick.on .box{background:var(--green);border-color:var(--green)}
+.pick .em{font-size:22px;width:30px;text-align:center;flex:none}
+.sticky-go{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:5;padding-top:6px}
+details.rule{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;box-shadow:var(--shadow)}
+details.rule>summary{list-style:none;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700}
+details.rule>summary::-webkit-details-marker{display:none}
+details.rule>summary .em{font-size:24px}
+details.rule[open]>summary{border-bottom:1px solid var(--line)}
+details.rule .body{padding:4px 16px 16px}
 .bars{display:flex;align-items:flex-end;gap:5px;height:120px;padding-top:8px}
 .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
 .bars .b i{display:block;width:100%;background:var(--accent);border-radius:6px 6px 2px 2px;min-height:2px}
 .bars .b i.goal{background:var(--green)}
 .bars .b span{font-size:10px;color:var(--muted)}
 .kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)} .kv:last-child{border-bottom:0}
-
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .modal .sheet{background:var(--bg);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px)}
 .modal img{max-width:100%;border-radius:12px}
@@ -157,26 +159,30 @@ pre.code{white-space:pre-wrap;padding:10px;display:block;max-height:220px;overfl
 <main id="app"></main>
 <nav class="tabbar" id="tabbar"><div class="in">
   <button data-t="home"><span class="i">🏠</span>Dziś</button>
+  <button data-t="train"><span class="i">🎯</span>Trening</button>
+  <button data-t="rules"><span class="i">📖</span>Zasady</button>
   <button data-t="library"><span class="i">📚</span>Biblioteka</button>
-  <button data-t="add"><span class="i">➕</span>Dodaj</button>
   <button data-t="stats"><span class="i">📈</span>Postępy</button>
 </div></nav>
-<script>// Wbudowany pakiet startowy A0 — z Twoich PDF-ów (Essere/Avere, Numeri, Orari, załącznik nr 1)
-// oraz z rozdziałów 1–5 podręcznika "Facile Facile A0".
+<script>// Wbudowany pakiet A0 — Twoje PDF-y (Essere/Avere, Numeri, Orari, załącznik nr 1, Gli articoli,
+// Plurale/Fonetica, Vacanze romane, Nomi singolari e plurali) oraz rozdziały 1–5 "Facile Facile A0".
 // Typy kart: w = słówko, c = luka, ch = wybór, qa = pytanie do mówienia, say = powtórz na głos
+// kind tematu: vocab = słownictwo, grammar = gramatyka, speak = mówienie
+// UWAGA: nowe karty dopisuj na KOŃCU listy tematu (identyfikatory kart zależą od kolejności).
 const W = (pairs) => pairs.map(([it, pl]) => ({ type: 'w', it, pl }));
+const PL = (rows, h) => rows.map(([s, p, pre]) => ({ type: 'c', c: `${s} → ${pre || 'due'} ___`, a: p, h }));
 
 const BUILTIN_PACK = {
   pack: 'start-a0',
-  version: 1,
+  version: 2,
   title: 'Start A0',
   topics: [
     {
-      id: 'saluti', name: 'Powitania i przedstawianie się', emoji: '👋', lesson: 'Facile Facile · Unità 1',
-      notes: `## Saluti
-- **ciao** – cześć (na powitanie i pożegnanie, nieformalnie)
-- **buongiorno** – rano i w dzień · **buonasera** – od popołudnia
-- **scusi** (formalnie, do Pan/Pani) · **scusa** (do Ty)
+      id: 'saluti', kind: 'vocab', name: 'Powitania i przedstawianie się', emoji: '👋', lesson: 'Facile Facile · Unità 1',
+      notes: `## Saluti – powitania
+- **ciao** – cześć (na powitanie i pożegnanie, do osób, z którymi jesteś na „ty”)
+- **buongiorno** – dzień dobry (rano i w dzień) · **buonasera** – dobry wieczór (od popołudnia)
+- **scusi** – przepraszam (do Pana/Pani) · **scusa** – przepraszam (do kolegi)
 - **Mi chiamo…** = Nazywam się… · **Io sono…** = Ja jestem…`,
       cards: W([
         ['ciao', 'cześć'], ['buongiorno', 'dzień dobry'], ['buonasera', 'dobry wieczór'],
@@ -196,33 +202,58 @@ const BUILTIN_PACK = {
       ]),
     },
     {
-      id: 'fonetica', name: 'Wymowa: C, G, GLI, GN, SC', emoji: '👄', lesson: 'Facile Facile · Fonetica',
-      notes: `## Twarde i miękkie
-- **C + e/i** = „cz”: ciao, cena, cinema · **C + a/o/u** = „k”: casa, come, cucina
-- **CH + e/i** = „k”: che, chi, chiesa
-- **G + e/i** = „dż”: gelato, giorno · **G + a/o/u** = „g”: gatto · **GH** = „g”: spaghetti
-- **GLI** ≈ „li” (miękkie): famiglia, figlio · **GN** ≈ „ń”: bagno, signora
-- **SC + e/i** = „sz”: pesce, sci · **SC + a/o/u** = „sk”: scuola · **SCH** = „sk”: schiena`,
+      id: 'fonetica', kind: 'grammar', name: 'Wymowa: C, G, GLI, GN, SC', emoji: '👄', lesson: 'Facile Facile · Fonetica · Plurale_Fonetica',
+      notes: `## Litera C
+- **C + e / i** czytamy jak polskie **„cz”**: **ci**ao (czao), **ce**na (czena), **ci**nema
+- **C + a / o / u** czytamy jak **„k”**: **ca**sa, **co**me, **cu**cina
+- **CH + e / i** czytamy jak **„k”**: **che** (ke), **chi** (ki), **chi**esa — „h” jest tu tylko po to, żeby dźwięk był twardy
+## Litera G
+- **G + e / i** – dźwięk miękki, jak polskie **„dż”**: **ge**lato, **gi**nocchio, **gia**cca, **gio**rnale, **giu**sto
+- „i” w **gia, gio, giu** zwykle nie czytamy osobno – tylko zmiękcza: giacca = „dżakka”
+- **G + a / o / u / l / r** – dźwięk twardy **„g”**: **ga**tto, **go**nna, **gu**anti, in**gl**ese, **gr**u
+- **GH + e / i** – twardo **„g”**: spa**ghe**tti, **ghi**accio
+## GLI i GN
+- **GLI** ≈ miękkie **„li”** (język przy podniebieniu): fi**gli**, fami**gli**a, mo**gli**e, lu**gli**o
+- **GN** ≈ polskie **„ń”**: ba**gn**o, lava**gn**a, lasa**gn**e, giu**gn**o
+## SC
+- **SC + e / i** = **„sz”**: pe**sce**, **sci** · **SC + a / o / u** = **„sk”**: **sc**uola · **SCH** = **„sk”**: **sch**iena
+## Zapamiętaj
+Ta sama zasada działa dla C i G: **e / i** zmiękcza, **h** utwardza.`,
       cards: [
         ['ciao', 'cześć'], ['cena', 'kolacja'], ['cinema', 'kino'], ['casa', 'dom'], ['chiesa', 'kościół'],
         ['che cosa?', 'co?'], ['cucina', 'kuchnia'], ['gelato', 'lody'], ['giorno', 'dzień'], ['gatto', 'kot'],
         ['spaghetti', 'spaghetti'], ['ghiaccio', 'lód'], ['famiglia', 'rodzina'], ['figlio', 'syn'],
         ['bagno', 'łazienka'], ['signora', 'pani'], ['pesce', 'ryba'], ['scuola', 'szkoła'], ['sci', 'narty'],
         ['schiena', 'plecy'], ['lasagne', 'lasagne'], ['gnocchi', 'gnocchi'],
-      ].map(([it, pl]) => ({ type: 'say', it, pl })),
+        // nowe z Plurale_Fonetica (litera G)
+        ['ginocchio', 'kolano'], ['giacca', 'marynarka'], ['giornale', 'gazeta'], ['giusto', 'słuszny, dobry'],
+        ['gonna', 'spódnica'], ['guanti', 'rękawiczki'], ['inglese', 'angielski'], ['gru', 'dźwig / żuraw'],
+        ['figli', 'dzieci, synowie'], ['moglie', 'żona'], ['luglio', 'lipiec'], ['lavagna', 'tablica'],
+        ['giugno', 'czerwiec'], ['giovedì', 'czwartek'], ['righe', 'linie'], ['Genova', 'Genua'],
+        ['gamba', 'noga'], ['pagina', 'strona'], ['giallo', 'żółty'], ['ghiacciolo', 'lody na patyku'],
+        ['funghi', 'grzyby'], ['cioccolata', 'czekolada'], ['ciabatte', 'kapcie'], ['giochi', 'gry, zabawy'],
+        ['aglio', 'czosnek'], ['olio', 'olej, oliwa'], ['biglietto', 'bilet'], ['bottiglia', 'butelka'],
+        ['maglietta', 'koszulka'], ['compagno', 'kolega'], ['Spagna', 'Hiszpania'], ['angelo', 'anioł'],
+        ['angolo', 'róg, kąt'], ['cognome', 'nazwisko'], ['alghe', 'algi'], ['globale', 'globalny'],
+      ].map(([it, pl]) => ({ type: 'say', it, pl })).concat([
+        { type: 'ch', q: 'Jak czytamy „gi” w słowie „giacca”?', o: ['jak „gi” w „gitara”', 'jak „dż”', 'jak „g” twarde'], a: 1 },
+        { type: 'ch', q: 'Które słowo ma TWARDE „g”?', o: ['gelato', 'giorno', 'spaghetti', 'giusto'], a: 2 },
+        { type: 'ch', q: 'Jak czytamy „gn” w słowie „bagno”?', o: ['jak „gn” w „gniazdo”', 'jak „ń”', 'jak „g”'], a: 1 },
+        { type: 'ch', q: 'Które słowo czytamy z „k”?', o: ['cena', 'chiesa', 'cinema', 'ciao'], a: 1 },
+      ]),
     },
     {
-      id: 'numeri', name: 'Liczby', emoji: '🔢', lesson: 'Numeri.pdf · Unità 1–3',
+      id: 'numeri', kind: 'vocab', name: 'Liczby', emoji: '🔢', lesson: 'Numeri.pdf · Unità 1–3',
       notes: `## Jak budować liczby
-- dziesiątka + jedności: 20 + 5 = **venticinque**, 40 + 7 = **quarantasette**
-- przed **uno** i **otto** dziesiątka traci samogłoskę: **ventuno** (21), **trentotto** (38), **sessantuno** (61)
-- 3 na końcu ma akcent: **ventitré**, trentatré
-- setki: **cento**, duecento, trecento… (cento się nie zmienia!) → 154 = centocinquantaquattro
-- tysiące: **mille**, ale 2000 = **duemila** (mille → **mila**)
+- dziesiątka + jedności, pisane razem: 20 + 5 = **venticinque**, 40 + 7 = **quarantasette**
+- przed **uno** i **otto** dziesiątka gubi ostatnią samogłoskę: **ventuno** (21), **trentotto** (38), **sessantuno** (61)
+- 3 na końcu dostaje akcent: **ventitré**, trentatré
+- setki: **cento**, duecento, trecento… (**cento** się nie odmienia!) → 154 = centocinquantaquattro
+- tysiące: **mille**, ale 2000 = **duemila** (mille → **mila** w liczbie mnogiej)
 - 1 000 000 = un milione · 2 000 000 = due milioni
-- **uno** zmienia formę w rodzaju żeńskim: **una** casa
+- **uno** zmienia się w rodzaju żeńskim: **una** casa
 ## Liczebniki porządkowe
-primo, secondo, terzo, quarto, quinto, sesto, settimo, ottavo, nono, decimo, potem -**esimo**: undicesimo, dodicesimo…`,
+primo, secondo, terzo, quarto, quinto, sesto, settimo, ottavo, nono, decimo — potem końcówka **-esimo**: undicesimo, dodicesimo…`,
       cards: W([
         ['zero', '0'], ['uno', '1'], ['due', '2'], ['tre', '3'], ['quattro', '4'], ['cinque', '5'], ['sei', '6'],
         ['sette', '7'], ['otto', '8'], ['nove', '9'], ['dieci', '10'], ['undici', '11'], ['dodici', '12'],
@@ -246,12 +277,12 @@ primo, secondo, terzo, quarto, quinto, sesto, settimo, ottavo, nono, decimo, pot
       ]),
     },
     {
-      id: 'tempo', name: 'Dni tygodnia i miesiące', emoji: '📅', lesson: 'Facile Facile · Unità 1 i 3',
+      id: 'tempo', kind: 'vocab', name: 'Dni tygodnia i miesiące', emoji: '📅', lesson: 'Facile Facile · Unità 1 i 3',
       notes: `## Giorni della settimana
-lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica — piszemy małą literą!
+lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica — piszemy **małą literą**!
 - **oggi** dziś · **ieri** wczoraj · **domani** jutro
 ## Mesi
-gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre`,
+gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre — też małą literą.`,
       cards: W([
         ['lunedì', 'poniedziałek'], ['martedì', 'wtorek'], ['mercoledì', 'środa'], ['giovedì', 'czwartek'],
         ['venerdì', 'piątek'], ['sabato', 'sobota'], ['domenica', 'niedziela'], ['oggi', 'dzisiaj'],
@@ -266,12 +297,13 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
       ]),
     },
     {
-      id: 'nazionalita', name: 'Skąd jesteś? Narodowości', emoji: '🌍', lesson: 'Facile Facile · Unità 2',
+      id: 'nazionalita', kind: 'vocab', name: 'Skąd jesteś? Narodowości', emoji: '🌍', lesson: 'Facile Facile · Unità 2',
       notes: `## Di dove sei?
 - **Di dove sei?** – Skąd jesteś? · **Sono polacco / polacca.** · **Sono di Varsavia.**
-- przymiotniki na **-o**: polacco / polacca, italiano / italiana
-- przymiotniki na **-e**: francese, inglese, cinese — tak samo dla obu rodzajów
-- **non** przed czasownikiem: Non sono italiano.`,
+- przymiotniki na **-o** mają formę męską i żeńską: polacc**o** / polacc**a**, italian**o** / italian**a**
+- przymiotniki na **-e** są takie same dla obu rodzajów: frances**e**, ingles**e**, cines**e**
+- nazwy narodowości i języków piszemy **małą literą**: sono polacco, parlo italiano
+- przeczenie: **non** przed czasownikiem: Non sono italiano.`,
       cards: W([
         ['di dove sei?', 'skąd jesteś?'], ['sono polacco', 'jestem Polakiem'], ['polacca', 'Polka'],
         ['la Polonia', 'Polska'], ['l\'Italia', 'Włochy'], ['italiano / italiana', 'Włoch / Włoszka (włoski)'],
@@ -288,12 +320,22 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
       ]),
     },
     {
-      id: 'essere', name: 'Czasownik ESSERE (być)', emoji: '🟣', lesson: 'Essere_Avere.pdf · załącznik nr 1',
-      notes: `## ESSERE – być
-- io **sono** · tu **sei** · lui/lei **è**
-- noi **siamo** · voi **siete** · loro **sono**
-- przeczenie: io **non** sono…
-- uwaga: **è** (jest) ≠ **e** (i)`,
+      id: 'essere', kind: 'grammar', name: 'Czasownik ESSERE (być)', emoji: '🟣', lesson: 'Essere_Avere.pdf · załącznik nr 1',
+      notes: `## ESSERE – być (nieregularny – trzeba zapamiętać)
+- io **sono** – ja jestem
+- tu **sei** – ty jesteś
+- lui / lei **è** – on / ona jest (też: Pan/Pani jest)
+- noi **siamo** – my jesteśmy
+- voi **siete** – wy jesteście
+- loro **sono** – oni / one są
+## Ważne
+- Zaimek (io, tu…) zwykle **pomijamy**, bo forma czasownika mówi, kto: „Sono polacco” = Jestem Polakiem.
+- **è** (z akcentem) = jest · **e** (bez akcentu) = i. Akcent zmienia znaczenie!
+- **sono** = „ja jestem” i „oni są” – rozpoznajesz po kontekście.
+- Przeczenie: **non** przed czasownikiem: Io **non** sono italiano.
+- Pytanie: ta sama forma, tylko intonacja w górę: Sei italiano?
+## Kiedy ESSERE?
+kim jestem (sono studente), skąd (sono di Varsavia), jaki (è simpatico), gdzie (siamo a Roma).`,
       cards: W([
         ['io sono', 'ja jestem'], ['tu sei', 'ty jesteś'], ['lui è', 'on jest'], ['lei è', 'ona jest'],
         ['noi siamo', 'my jesteśmy'], ['voi siete', 'wy jesteście'], ['loro sono', 'oni są'], ['io non sono', 'ja nie jestem'],
@@ -311,15 +353,22 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
       ]),
     },
     {
-      id: 'avere', name: 'Czasownik AVERE (mieć)', emoji: '🟠', lesson: 'Essere_Avere.pdf · załącznik nr 1 · Unità 3–4',
-      notes: `## AVERE – mieć (h jest nieme!)
-- io **ho** · tu **hai** · lui/lei **ha**
-- noi **abbiamo** · voi **avete** · loro **hanno**
-## Wyrażenia z AVERE (po polsku często „być”)
+      id: 'avere', kind: 'grammar', name: 'Czasownik AVERE (mieć)', emoji: '🟠', lesson: 'Essere_Avere.pdf · załącznik nr 1 · Unità 3–4',
+      notes: `## AVERE – mieć (nieregularny)
+- io **ho** – ja mam
+- tu **hai** – ty masz
+- lui / lei **ha** – on / ona ma
+- noi **abbiamo** – my mamy
+- voi **avete** – wy macie
+- loro **hanno** – oni mają
+## Wymowa i pisownia
+- **h** jest nieme: ho = „o”, hanno = „anno”. Piszemy je, żeby odróżnić: **ho** (mam) ≠ **o** (albo), **ha** (ma) ≠ **a** (do, w).
+## Wyrażenia z AVERE – po polsku często „być”
 - **avere fame** – być głodnym · **avere sete** – chcieć pić · **avere sonno** – być śpiącym
-- **avere freddo / caldo** – marznąć / być gorąco
-- **avere 35 anni** – mieć 35 lat (wiek zawsze z avere!)
-- **avere bisogno di** – potrzebować · **avere voglia di** – mieć ochotę na`,
+- **avere freddo / caldo** – marznąć / mieć gorąco
+- **avere 35 anni** – mieć 35 lat (wiek ZAWSZE z avere, nigdy „sono 35”!)
+- **avere bisogno di** – potrzebować · **avere voglia di** – mieć ochotę na
+- cechy wyglądu: **ho gli occhi azzurri** – mam niebieskie oczy`,
       cards: W([
         ['io ho', 'ja mam'], ['tu hai', 'ty masz'], ['lui / lei ha', 'on / ona ma'], ['noi abbiamo', 'my mamy'],
         ['voi avete', 'wy macie'], ['loro hanno', 'oni mają'], ['non ho', 'nie mam'],
@@ -342,10 +391,14 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
       ]),
     },
     {
-      id: 'essere-avere', name: 'ESSERE czy AVERE? (mix)', emoji: '⚖️', lesson: 'załącznik nr 1 · Essere_Avere.pdf',
-      notes: `## Podpowiedź
-- **essere**: kim/jaki jestem, skąd, gdzie: sono italiano, è simpatica, siamo a Roma
-- **avere**: posiadanie, wiek, fame/sete/sonno/freddo, cechy ciała: ho 35 anni, hai gli occhi azzurri`,
+      id: 'essere-avere', kind: 'grammar', name: 'ESSERE czy AVERE? (mix)', emoji: '⚖️', lesson: 'załącznik nr 1 · Essere_Avere.pdf',
+      notes: `## Jak wybrać?
+- **ESSERE (być)**: kim/jaki jestem, skąd, gdzie → sono italiano, è simpatica, siamo a Roma
+- **AVERE (mieć)**: posiadanie → ho una macchina; wiek → ho 35 anni; stany fizyczne → ho fame / sete / sonno / freddo; wygląd → hai gli occhi azzurri
+## Pułapki dla Polaka
+- „Jestem głodny” = **Ho** fame (nie: sono fame)
+- „Mam 30 lat” = **Ho** trent'anni (nie: sono)
+- „Jest mi zimno” = **Ho** freddo`,
       cards: [
         { type: 'c', c: 'Di dove ___ Mario e Sally?', a: 'sono', pl: 'Skąd są Mario i Sally?', h: 'essere / avere' },
         { type: 'c', c: 'Tu ___ il libro di grammatica?', a: 'hai', pl: 'Masz podręcznik do gramatyki?', h: 'essere / avere' },
@@ -377,11 +430,11 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
       ],
     },
     {
-      id: 'famiglia', name: 'Rodzina', emoji: '👨‍👩‍👧', lesson: 'Facile Facile · Unità 3',
+      id: 'famiglia', kind: 'vocab', name: 'Rodzina', emoji: '👨‍👩‍👧', lesson: 'Facile Facile · Unità 3',
       notes: `## La famiglia
-- **i genitori** = rodzice (nie „generałowie”!) · **i parenti** = krewni
+- **i genitori** = rodzice (fałszywy przyjaciel!) · **i parenti** = krewni
 - **i fratelli** = bracia albo rodzeństwo
-- z rodziną w l.poj. bez rodzajnika: **mia madre**, **mio fratello** (ale: la mia famiglia)`,
+- z członkiem rodziny w l.poj. po zaimku dzierżawczym – bez rodzajnika: **mia madre**, **mio fratello**; ale w l.mn.: **i miei** fratelli`,
       cards: W([
         ['la famiglia', 'rodzina'], ['la madre / la mamma', 'matka / mama'], ['il padre / il papà', 'ojciec / tata'],
         ['i genitori', 'rodzice'], ['il fratello', 'brat'], ['la sorella', 'siostra'], ['i fratelli', 'rodzeństwo / bracia'],
@@ -395,12 +448,12 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
       ]),
     },
     {
-      id: 'orari', name: 'Godziny', emoji: '🕐', lesson: 'Orari e orologi (scheda + esercizi)',
-      notes: `## Che ore sono? / Che ora è?
-- **Sono le** + liczba: sono le tre (3:00), sono le quindici (15:00)
-- ale: **È l'una** (1:00) · **È mezzogiorno** (12:00) · **È mezzanotte** (0:00)
+      id: 'orari', kind: 'vocab', name: 'Godziny', emoji: '🕐', lesson: 'Orari e orologi (scheda + esercizi)',
+      notes: `## Che ore sono? / Che ora è? – Która godzina?
+- **Sono le** + liczba (bo „ore” – godziny – w l.mn.): sono le tre (3:00), sono le quindici (15:00)
+- wyjątki z **È** (l.poj.): **È l'una** (1:00) · **È mezzogiorno** (12:00) · **È mezzanotte** (0:00)
 - **e un quarto** (:15) · **e mezza** (:30) · **meno un quarto** (:45 = za kwadrans)
-- po 30 minucie: następna godzina + **meno**: 2:50 = **le tre meno dieci**
+- po pół godzinie można liczyć „do” następnej godziny z **meno**: 2:50 = **le tre meno dieci**
 - po 12 można liczyć od nowa: 14:00 = sono le quattordici / sono le due
 ## A che ora? – O której?
 - **alle** nove e mezza · **all'**una · **a** mezzogiorno · **a** mezzanotte`,
@@ -424,11 +477,17 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
       ]),
     },
     {
-      id: 'aggettivi', name: 'Przymiotniki', emoji: '🎨', lesson: 'Facile Facile · Unità 4–5',
-      notes: `## Przymiotniki -O (4 formy)
-- bell**o**, bell**a**, bell**i**, bell**e** — un ragazzo alt**o**, una ragazza alt**a**
-## Przymiotniki -E (2 formy)
-- facil**e** (l.poj. m/ż) → facil**i** (l.mn.) — un esercizio facile, due esercizi facili`,
+      id: 'aggettivi', kind: 'vocab', name: 'Przymiotniki', emoji: '🎨', lesson: 'Facile Facile · Unità 4–5',
+      notes: `## Przymiotnik zgadza się z rzeczownikiem (rodzaj i liczba)
+## Przymiotniki na -O (4 formy)
+- bell**o** (m. l.poj.) · bell**a** (ż. l.poj.) · bell**i** (m. l.mn.) · bell**e** (ż. l.mn.)
+- un ragazzo alt**o** · una ragazza alt**a** · due ragazzi alt**i** · due ragazze alt**e**
+## Przymiotniki na -E (2 formy)
+- facil**e** (l.poj., m. i ż.) → facil**i** (l.mn., m. i ż.)
+- un esercizio facile · una lezione facile · due esercizi facili
+## Pisownia
+- **-co / -ca**: simpatico → simpatici, simpatica → simpatich**e** (h, żeby zostało twarde „k”)
+- przymiotnik stoi zwykle **po** rzeczowniku: una casa grande`,
       cards: W([
         ['bello', 'ładny'], ['brutto', 'brzydki'], ['grande', 'duży'], ['piccolo', 'mały'], ['nuovo', 'nowy'],
         ['vecchio', 'stary'], ['giovane', 'młody'], ['alto', 'wysoki'], ['basso', 'niski'],
@@ -443,7 +502,7 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
       ]),
     },
     {
-      id: 'vestiti', name: 'Ubrania', emoji: '👕', lesson: 'Facile Facile · Unità 4',
+      id: 'vestiti', kind: 'vocab', name: 'Ubrania', emoji: '👕', lesson: 'Facile Facile · Unità 4',
       cards: W([
         ['i vestiti', 'ubrania'], ['la maglietta', 'koszulka (t-shirt)'], ['la camicia', 'koszula'],
         ['i pantaloni', 'spodnie'], ['la gonna', 'spódnica'], ['il vestito', 'sukienka / garnitur'],
@@ -451,15 +510,24 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
         ['il cappello', 'kapelusz / czapka'], ['la borsa', 'torebka / torba'], ['il maglione', 'sweter'],
       ]).concat([
         { type: 'say', it: 'Oggi ho una camicia bianca e i pantaloni neri.', pl: 'Dziś mam białą koszulę i czarne spodnie.' },
+        { type: 'w', it: 'i guanti', pl: 'rękawiczki' },
       ]),
     },
     {
-      id: 'verbi', name: 'Czasowniki -ARE, -ERE, -IRE', emoji: '🏃', lesson: 'Facile Facile · Unità 4–5',
-      notes: `## Końcówki czasu teraźniejszego
-- **-ARE** (abitare): abit**o**, abit**i**, abit**a**, abit**iamo**, abit**ate**, abit**ano**
-- **-ERE** (prendere): prend**o**, prend**i**, prend**e**, prend**iamo**, prend**ete**, prend**ono**
-- **-IRE** (partire): part**o**, part**i**, part**e**, part**iamo**, part**ite**, part**ono**
-- akcent w formie loro na 3. sylabę od końca: **À**bitano, **PREN**dono, **PAR**tono`,
+      id: 'verbi', kind: 'grammar', name: 'Czasowniki -ARE, -ERE, -IRE', emoji: '🏃', lesson: 'Facile Facile · Unità 4–5',
+      notes: `## Trzy grupy czasowników regularnych
+Bezokolicznik kończy się na **-are**, **-ere** albo **-ire**. Odcinasz końcówkę i dodajesz nową:
+## -ARE (abitare – mieszkać)
+- abit**o** · abit**i** · abit**a** · abit**iamo** · abit**ate** · abit**ano**
+## -ERE (prendere – brać)
+- prend**o** · prend**i** · prend**e** · prend**iamo** · prend**ete** · prend**ono**
+## -IRE (partire – wyjeżdżać)
+- part**o** · part**i** · part**e** · part**iamo** · part**ite** · part**ono**
+## Co warto zauważyć
+- **io** zawsze -o, **tu** zawsze -i, **noi** zawsze -iamo – w każdej grupie!
+- różnią się tylko lui/lei (-a / -e), voi (-ate / -ete / -ite) i loro (-ano / -ono)
+- w formie **loro** akcent pada na 3. sylabę od końca: **À**bitano, **PREN**dono, **PAR**tono
+- czasowniki na **-care / -gare** dodają h przed i: cercare → tu cerc**h**i (twarde „k”)`,
       cards: W([
         ['abitare', 'mieszkać'], ['parlare', 'mówić'], ['studiare', 'uczyć się, studiować'], ['lavorare', 'pracować'],
         ['imparare', 'uczyć się (czegoś)'], ['mangiare', 'jeść'], ['ascoltare', 'słuchać'], ['guardare', 'oglądać'],
@@ -483,11 +551,11 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
       ]),
     },
     {
-      id: 'domande', name: 'Słowa pytające', emoji: '❓', lesson: 'Facile Facile · Unità 5',
+      id: 'domande', kind: 'vocab', name: 'Słowa pytające', emoji: '❓', lesson: 'Facile Facile · Unità 5',
       notes: `## Pytania
 - **Dove?** gdzie · **Di dove?** skąd · **Quando?** kiedy · **Chi?** kto
 - **Che cosa? / Cosa?** co · **Come?** jak · **Perché?** dlaczego / bo
-- **Quanto / quanta / quanti / quante?** ile — zgadza się z rzeczownikiem: quanti anni, quante sorelle`,
+- **Quanto / quanta / quanti / quante?** ile — zgadza się z rzeczownikiem: quant**i** anni, quant**e** sorelle`,
       cards: W([
         ['dove?', 'gdzie?'], ['di dove?', 'skąd?'], ['quando?', 'kiedy?'], ['chi?', 'kto?'],
         ['che cosa?', 'co?'], ['come?', 'jak?'], ['perché?', 'dlaczego?'], ['quanto costa?', 'ile kosztuje?'],
@@ -501,7 +569,7 @@ gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ott
       ]),
     },
     {
-      id: 'conversazione', name: 'Mówienie: pytania o Ciebie', emoji: '🗣️', lesson: 'Rozmowa A0',
+      id: 'conversazione', kind: 'speak', name: 'Mówienie: pytania o Ciebie', emoji: '🗣️', lesson: 'Rozmowa A0',
       notes: `## Jak ćwiczyć
 Usłyszysz pytanie po włosku. Odpowiedz **na głos, pełnym zdaniem**. Aplikacja sprawdzi kluczowe słowa i pokaże wzorcową odpowiedź do powtórzenia.
 Wzory odpowiedzi możesz zmienić w Bibliotece (np. wiek czy miasto).`,
@@ -522,12 +590,232 @@ Wzory odpowiedzi możesz zmienić w Bibliotece (np. wiek czy miasto).`,
         { type: 'qa', q: 'Hai un computer a casa?', pl: 'Masz komputer w domu?', m: 'Sì, ho un computer a casa.', keys: ['ho'] },
         { type: 'qa', q: 'Com\'è la tua famiglia?', pl: 'Jaka jest twoja rodzina?', m: 'La mia famiglia è piccola e simpatica.', keys: ['famiglia|e '] },
         { type: 'qa', q: 'Che cosa hai voglia di mangiare?', pl: 'Na co masz ochotę do jedzenia?', m: 'Ho voglia di una pizza.', keys: ['voglia|ho'] },
+        // nowe
+        { type: 'qa', q: 'Come si chiama tua madre?', pl: 'Jak ma na imię twoja mama?', m: 'Mia madre si chiama Anna.', keys: ['si chiama|chiama'] },
+        { type: 'qa', q: 'Come stanno i tuoi genitori?', pl: 'Jak się mają twoi rodzice?', m: 'I miei genitori stanno bene.', keys: ['stanno|bene|male'] },
+        { type: 'qa', q: 'Che cosa visiti a Roma?', pl: 'Co zwiedzasz w Rzymie?', m: 'Visito il Colosseo e la Basilica di San Pietro.', keys: ['il|la|i|le|gli'] },
       ],
+    },
+    // ---------------- NOWE TEMATY (grudzień) ----------------
+    {
+      id: 'articoli', kind: 'grammar', name: 'Rodzajniki (gli articoli)', emoji: '🔤', lesson: 'Gli_articoli.pdf',
+      notes: `## Po co są rodzajniki?
+Po polsku ich nie mamy, a po włosku stoją prawie przed każdym rzeczownikiem. Rodzajnik pokazuje **rodzaj** (męski/żeński) i **liczbę** (pojedyncza/mnoga).
+## 1. Rodzajnik określony – „ten konkretny, znany”
+**Rodzaj żeński:**
+- **LA** + spółgłoska: la casa, la strada
+- **L'** + samogłoska: l'isola, l'amica (wyjątek: la iena)
+- l.mn. zawsze **LE**: le case, le isole, le amiche
+**Rodzaj męski:**
+- **IL** + zwykła spółgłoska: il cane, il ristorante → l.mn. **I**: i cani
+- **LO** przed: **s + spółgłoska** (lo sport, lo studente), **z** (lo zucchero, lo zio), **y, x**, **gn, ps, pn** (lo gnomo, lo psicologo), **i + samogłoska** → l.mn. **GLI**: gli sport, gli studenti
+- **L'** + samogłoska: l'albero, l'amico → l.mn. **GLI**: gli alberi, gli amici
+## 2. Rodzajnik nieokreślony – „jakiś, jeden”
+- **UNA** (ż.) + spółgłoska: una casa · **UN'** (ż.) + samogłoska: un'amica (z apostrofem!)
+- **UN** (m.) + spółgłoska lub samogłoska: un cane, un amico (BEZ apostrofu!)
+- **UNO** (m.) w tych samych przypadkach co LO: uno sport, uno zaino, uno yogurt, uno psicologo
+- Nie ma liczby mnogiej → zamiast niej używamy partitivo: una casa → **delle** case
+## 3. Rodzajnik cząstkowy (partitivo) – „trochę, kilka”
+- di + rodzajnik określony: **del** pane, **dello** zucchero, **della** pasta, **dell'**acqua
+- l.mn. = „kilka, niektóre” (= alcuni/alcune): **dei** libri, **degli** amici, **delle** mele
+## Szczególne przypadki
+- przed **imionami** i **miastami** – bez rodzajnika: Maria, Roma (ale: **la** signora Maria)
+- przed **państwami, regionami, rzekami, górami** – z rodzajnikiem: **la** Spagna, **il** Tevere, **l'**Africa
+- **mia madre, mio fratello** – bez rodzajnika (l.poj. członka rodziny), ale **i miei** cugini, **il loro** fratello
+- **h** jest nieme → l'hotel, l'hamburger
+## Ściąga – tabela
+- m. l.poj.: il / lo / l' → m. l.mn.: i / gli / gli
+- ż. l.poj.: la / l' → ż. l.mn.: le / le
+- nieokreślony: un / uno (m.), una / un' (ż.)`,
+      cards: [
+        { type: 'ch', q: 'Który rodzajnik określony stoi przed „psicologo”?', o: ['il', 'lo', 'la', 'un'], a: 1 },
+        { type: 'ch', q: 'Poprawna forma rodzajnika nieokreślonego przed „amica”?', o: ['una', 'un\'', 'la', 'un'], a: 1 },
+        { type: 'ch', q: 'Który rodzajnik cząstkowy (partitivo) w l.mn. rodzaju męskiego: „___ libri”?', o: ['dei', 'degli', 'delle', 'del'], a: 0 },
+        { type: 'ch', q: '„Gli” stoi tylko przed słowami zaczynającymi się od samogłoski.', o: ['prawda', 'fałsz'], a: 1 },
+        { type: 'ch', q: 'Które zdanie jest poprawne?', o: ['Ho comprato il zucchero', 'Ho comprato uno zucchero', 'Ho comprato dello zucchero', 'Ho comprato zucchero'], a: 2 },
+        { type: 'ch', q: 'Rodzajnik określony l.mn. przed „studenti”?', o: ['i', 'gli', 'le', 'dei'], a: 1 },
+        { type: 'ch', q: 'Rodzajnik cząstkowy można zastąpić słowem „alcuni/alcune”.', o: ['prawda', 'fałsz'], a: 0 },
+        { type: 'ch', q: 'Która forma jest poprawna?', o: ['del\'acqua', 'dell\'acqua', 'della acqua', 'del acqua'], a: 1 },
+        { type: 'c', c: '___ yogurt', a: 'lo', h: 'określony, l.poj.' },
+        { type: 'c', c: '___ casa', a: 'la', h: 'określony, l.poj.' },
+        { type: 'c', c: '___ cane', a: 'il', h: 'określony, l.poj.' },
+        { type: 'c', c: '___ sport', a: 'lo', h: 'określony, l.poj.' },
+        { type: 'c', c: '___ zucchero', a: 'lo', h: 'określony, l.poj.' },
+        { type: 'c', c: '___ albero', a: 'l\'', h: 'określony, l.poj.' },
+        { type: 'c', c: '___ isola', a: 'l\'', h: 'określony, l.poj.' },
+        { type: 'c', c: '___ studente', a: 'lo', h: 'określony, l.poj.' },
+        { type: 'c', c: '___ ristorante', a: 'il', h: 'określony, l.poj.' },
+        { type: 'c', c: '___ zio', a: 'lo', h: 'określony, l.poj.' },
+        { type: 'c', c: '___ cani', a: 'i', h: 'określony, l.mn.' },
+        { type: 'c', c: '___ alberi', a: 'gli', h: 'określony, l.mn.' },
+        { type: 'c', c: '___ studenti', a: 'gli', h: 'określony, l.mn.' },
+        { type: 'c', c: '___ case', a: 'le', h: 'określony, l.mn.' },
+        { type: 'c', c: '___ amiche', a: 'le', h: 'określony, l.mn.' },
+        { type: 'c', c: '___ libri', a: 'i', h: 'określony, l.mn.' },
+        { type: 'c', c: '___ amici', a: 'gli', h: 'określony, l.mn.' },
+        { type: 'c', c: '___ amico', a: 'un', h: 'nieokreślony' },
+        { type: 'c', c: '___ amica', a: 'un\'', h: 'nieokreślony' },
+        { type: 'c', c: '___ zaino', a: 'uno', h: 'nieokreślony' },
+        { type: 'c', c: '___ casa', a: 'una', h: 'nieokreślony' },
+        { type: 'c', c: '___ studente', a: 'uno', h: 'nieokreślony' },
+        { type: 'c', c: '___ libro', a: 'un', h: 'nieokreślony' },
+        { type: 'c', c: '___ psicologo', a: 'uno', h: 'nieokreślony' },
+        { type: 'c', c: 'Vorrei ___ pane.', a: 'del', h: 'partitivo (trochę)', pl: 'Poproszę trochę chleba.' },
+        { type: 'c', c: 'Vorrei ___ acqua.', a: 'dell\'', h: 'partitivo (trochę)', pl: 'Poproszę trochę wody.' },
+        { type: 'c', c: 'Compro ___ mele.', a: 'delle', h: 'partitivo (kilka)', pl: 'Kupuję kilka jabłek.' },
+        { type: 'c', c: 'Ho ___ amici a Roma.', a: 'degli', h: 'partitivo (kilka)', pl: 'Mam kilku przyjaciół w Rzymie.' },
+        { type: 'c', c: 'Mangio ___ pasta.', a: 'della', h: 'partitivo (trochę)', pl: 'Jem trochę makaronu.' },
+        { type: 'c', c: 'Compro ___ libri.', a: 'dei', h: 'partitivo (kilka)', pl: 'Kupuję kilka książek.' },
+        { type: 'ch', q: 'Które jest poprawne?', o: ['la Roma è bella', 'Roma è bella'], a: 1 },
+        { type: 'ch', q: 'Które jest poprawne?', o: ['Spagna è grande', 'La Spagna è grande'], a: 1 },
+        { type: 'ch', q: 'Które jest poprawne?', o: ['la mia madre', 'mia madre'], a: 1 },
+        { type: 'ch', q: 'Które jest poprawne?', o: ['lo hotel', 'l\'hotel', 'il hotel'], a: 1 },
+      ],
+    },
+    {
+      id: 'vacanze-romane', kind: 'grammar', name: 'Vacanze romane – rodzajniki w tekście', emoji: '🏛️', lesson: 'Vacanze romane (tekst)',
+      notes: `## Jak rozwiązywać
+W każdym zdaniu wybierz/wpisz rodzajnik określony: **il, lo, l', la, i, gli, le**.
+1. Ustal **rodzaj** (często końcówka: -o męski, -a żeński, -e trzeba zapamiętać).
+2. Ustal **liczbę** (pojedyncza/mnoga).
+3. Spójrz na **pierwszą literę** rzeczownika (s+spółgłoska, z → lo/gli; samogłoska → l'/gli).
+Uwaga: **il bar → i bar** (bar się nie zmienia, ale rodzajnik tak).`,
+      cards: [
+        { type: 'c', c: 'Tutti ___ stranieri conoscono Roma.', a: 'gli', o: ['le', 'gli', 'i'], pl: 'Wszyscy obcokrajowcy znają Rzym.', h: 'stranieri: m. l.mn., s+spółgłoska' },
+        { type: 'c', c: 'Roma, ___ capitale d\'Italia.', a: 'la', o: ['il', 'le', 'la'], pl: 'Rzym, stolica Włoch.' },
+        { type: 'c', c: '___ turisti di solito visitano Roma.', a: 'i', o: ['il', 'le', 'i'], pl: 'Turyści zwykle zwiedzają Rzym.' },
+        { type: 'c', c: 'Visitano ___ monumenti famosi.', a: 'i', o: ['le', 'i', 'gli'], pl: 'Zwiedzają słynne zabytki.' },
+        { type: 'c', c: 'Come ___ Colosseo.', a: 'il', o: ['lo', 'il', 'la'], pl: 'Jak Koloseum.' },
+        { type: 'c', c: '___ Foro Romano.', a: 'il', o: ['lo', 'la', 'il'], pl: 'Forum Romanum.' },
+        { type: 'c', c: '___ Basilica di San Pietro.', a: 'la', o: ['la', 'le', 'lo'], pl: 'Bazylika św. Piotra.' },
+        { type: 'c', c: 'Vanno a vedere ___ piazze più belle.', a: 'le', o: ['la', 'i', 'le'], pl: 'Idą zobaczyć najpiękniejsze place.' },
+        { type: 'c', c: 'Piazza di Spagna, con ___ scalinata di Trinità dei Monti.', a: 'la', o: ['la', 'il', 'i'], pl: 'Plac Hiszpański ze schodami Trinità dei Monti.' },
+        { type: 'c', c: 'Piazza Navona, con ___ bellissima fontana del Bernini.', a: 'la', o: ['lo', 'la', 'il'], pl: 'Piazza Navona z piękną fontanną Berniniego.' },
+        { type: 'c', c: '___ notte romana è vivace e divertente.', a: 'la', o: ['lo', 'le', 'la'], pl: 'Rzymska noc jest żywa i zabawna.' },
+        { type: 'c', c: '___ ristoranti sono ottimi.', a: 'i', o: ['i', 'le', 'gli'], pl: 'Restauracje są świetne.' },
+        { type: 'c', c: '___ osterie sono piene.', a: 'le', o: ['la', 'i', 'le'], pl: 'Gospody są pełne.' },
+        { type: 'c', c: '___ bar sono aperti fino a tardi.', a: 'i', o: ['le', 'gli', 'i'], pl: 'Bary są otwarte do późna.', h: 'il bar → i bar' },
+        { type: 'c', c: 'Dopo ___ cena vanno a ballare.', a: 'la', o: ['le', 'lo', 'la'], pl: 'Po kolacji idą tańczyć.' },
+        { type: 'c', c: '___ romani vanno a ballare.', a: 'i', o: ['gli', 'il', 'i'], pl: 'Rzymianie idą tańczyć.' },
+        { type: 'c', c: '___ discoteche del centro sono molto frequentate.', a: 'le', o: ['i', 'gli', 'le'], pl: 'Dyskoteki w centrum są bardzo uczęszczane.' },
+        { type: 'c', c: 'Per chi rimane fuori tutta ___ notte…', a: 'la', o: ['il', 'le', 'la'], pl: 'Dla tego, kto zostaje poza domem całą noc…' },
+        { type: 'c', c: 'È normale fare ___ colazione al bar.', a: 'la', o: ['il', 'lo', 'la'], pl: 'Normalne jest zjeść śniadanie w barze.' },
+        { type: 'c', c: 'Fare colazione con ___ amici.', a: 'gli', o: ['i', 'gli', 'le'], pl: 'Zjeść śniadanie z przyjaciółmi.' },
+        { type: 'say', it: 'Tutti gli stranieri conoscono Roma, la capitale d\'Italia.', pl: 'Wszyscy obcokrajowcy znają Rzym, stolicę Włoch.' },
+        { type: 'say', it: 'I ristoranti sono ottimi e i bar sono aperti fino a tardi.', pl: 'Restauracje są świetne, a bary otwarte do późna.' },
+        { type: 'w', it: 'lo straniero', pl: 'obcokrajowiec' }, { type: 'w', it: 'la capitale', pl: 'stolica' },
+        { type: 'w', it: 'il monumento', pl: 'zabytek, pomnik' }, { type: 'w', it: 'la piazza', pl: 'plac' },
+        { type: 'w', it: 'la scalinata', pl: 'schody (monumentalne)' }, { type: 'w', it: 'la fontana', pl: 'fontanna' },
+        { type: 'w', it: 'l\'osteria', pl: 'gospoda, tawerna' }, { type: 'w', it: 'la cena', pl: 'kolacja' },
+        { type: 'w', it: 'la colazione', pl: 'śniadanie' }, { type: 'w', it: 'vivace', pl: 'żywy, tętniący życiem' },
+        { type: 'w', it: 'divertente', pl: 'zabawny' }, { type: 'w', it: 'fino a tardi', pl: 'do późna' },
+        { type: 'w', it: 'ballare', pl: 'tańczyć' }, { type: 'w', it: 'conoscere', pl: 'znać' },
+        { type: 'w', it: 'di solito', pl: 'zwykle' }, { type: 'w', it: 'pieno', pl: 'pełny' },
+      ],
+    },
+    {
+      id: 'plurale', kind: 'grammar', name: 'Liczba mnoga rzeczowników', emoji: '👥', lesson: 'Plurale_Fonetica (Preply) · Nomi singolari e plurali',
+      notes: `## Trzy grupy rzeczowników
+- **Grupa 1: -A** (zwykle żeńskie) → **-E**: la cas**a** → le cas**e**, una ragazz**a** → due ragazz**e**
+- **Grupa 2: -O** (zwykle męskie) → **-I**: il libr**o** → i libr**i**, un ragazz**o** → due ragazz**i**
+- **Grupa 3: -E** (męskie LUB żeńskie) → **-I**: il pied**e** → i pied**i**, la chiav**e** → le chiav**i**
+## Zapamiętaj
+- **Wszystkie rzeczowniki męskie** mają l.mn. na **-I**.
+- Rodzaj słów na -e trzeba zapamiętać razem z rodzajnikiem: **il** cane, **la** chiave, **il** pesce, **la** madre.
+- Zmienia się też rodzajnik: il → i, lo/l' → gli, la/l' → le.
+## Rzeczowniki nieodmienne (invariabili) – ta sama forma w l.mn.
+- zakończone **akcentem**: la città → le città, la virtù → le virtù, la tribù → le tribù
+- **jednosylabowe**: il re → i re, la gru → le gru
+- **obce**, zakończone spółgłoską: il bar → i bar, lo sport → gli sport, il tram → i tram, il gas → i gas
+- **skrócone**: l'auto(mobile) → le auto, la radio → le radio, la biro → le biro, la foto → le foto
+Liczbę rozpoznajesz wtedy tylko po **rodzajniku** albo kontekście.`,
+      cards: PL([
+        ['una matita', 'matite'], ['una ragazza', 'ragazze'], ['una camera', 'camere'], ['una scuola', 'scuole'],
+        ['una donna', 'donne'], ['una signora', 'signore'], ['una straniera', 'straniere'], ['una mela', 'mele'],
+        ['una bambina', 'bambine'], ['una maestra', 'maestre'], ['una mamma', 'mamme'], ['una penna', 'penne'],
+        ['una casa', 'case'], ['una scarpa', 'scarpe'], ['una macchina', 'macchine'],
+      ], 'grupa 1: -a → -e').concat(PL([
+        ['un ragazzo', 'ragazzi'], ['un bambino', 'bambini'], ['un maestro', 'maestri'], ['un bagno', 'bagni'],
+        ['un amico', 'amici'], ['un fratello', 'fratelli'], ['uno straniero', 'stranieri'], ['un giorno', 'giorni'],
+        ['un numero', 'numeri'], ['un occhio', 'occhi'], ['un lavoro', 'lavori'], ['un astuccio', 'astucci'],
+        ['un porto', 'porti'], ['un vestito', 'vestiti'], ['un albero', 'alberi'], ['un cuoco', 'cuochi'],
+      ], 'grupa 2: -o → -i')).concat(PL([
+        ['una chiave', 'chiavi'], ['un fiume', 'fiumi'], ['un dottore', 'dottori'], ['una parete', 'pareti'],
+        ['un cane', 'cani'], ['un signore', 'signori'], ['un pesce', 'pesci'], ['una cantante', 'cantanti'],
+        ['una madre', 'madri'], ['una badante', 'badanti'], ['un insegnante', 'insegnanti'], ['un calciatore', 'calciatori'],
+        ['una luce', 'luci'], ['un paese', 'paesi'], ['un sapone', 'saponi'], ['uno studente', 'studenti'],
+      ], 'grupa 3: -e → -i')).concat(PL([
+        ['il tram', 'tram', 'i'], ['l\'auto', 'auto', 'le'], ['la città', 'città', 'le'], ['la radio', 'radio', 'le'],
+        ['la biro', 'biro', 'le'], ['il bar', 'bar', 'i'], ['lo sport', 'sport', 'gli'], ['la tribù', 'tribù', 'le'],
+        ['il re', 're', 'i'], ['il gas', 'gas', 'i'], ['la virtù', 'virtù', 'le'], ['la gru', 'gru', 'le'],
+      ], 'nieodmienny')).concat([
+        { type: 'ch', q: 'Jaką końcówkę w l.mn. mają WSZYSTKIE rzeczowniki męskie?', o: ['-e', '-i', '-a'], a: 1 },
+        { type: 'ch', q: 'Liczba mnoga od „la città”?', o: ['le citte', 'le cittì', 'le città'], a: 2 },
+        { type: 'ch', q: 'Liczba mnoga od „la chiave” (ż., na -e)?', o: ['le chiave', 'le chiavi', 'le chiava'], a: 1 },
+        { type: 'ch', q: 'Do której grupy należy „il pesce”?', o: ['1 (-a)', '2 (-o)', '3 (-e)'], a: 2 },
+      ]),
+    },
+    {
+      id: 'plurale-plus', kind: 'grammar', name: 'Liczba mnoga – trudniejsze końcówki', emoji: '🧩', lesson: 'Nomi singolari e plurali (Pianetabambini)',
+      notes: `## -CO / -GO
+- akcent na **przedostatniej** sylabie → zwykle **-chi / -ghi** (zostaje twarde „k/g”): il **par**co → i par**chi**, il **cuo**co → i cuo**chi**
+- **-go** prawie zawsze → **-ghi**: il dia**lo**go → i dialo**ghi**
+- akcent na **trzeciej od końca** → zwykle **-ci / -gi**: il **chi**mico → i chimi**ci**, l'a**spa**rago → gli aspara**gi**, il **traf**fico → i traffi**ci**
+- wyjątki trzeba zapamiętać: l'amico → gli ami**ci**, il greco → i gre**ci**
+- żeńskie **-ca / -ga** → zawsze **-che / -ghe**: l'amica → le ami**che**
+## -IO
+- „i” nieakcentowane → jedno **-i**: il negoz**io** → i negoz**i**, il princip**io** → i princip**i**, lo scorc**io** → gli scorc**i**
+- „í” akcentowane → **-ii**: il ronz**ìo** → i ronz**ii**, il cigol**ìo** → i cigol**ii**, lo z**ìo** → gli z**ii**
+## -CIA / -GIA
+- przed **cia/gia** samogłoska → **-cie / -gie**: la camicia → le camicie
+- przed **cia/gia** spółgłoska → **-ce / -ge**: la mar**cia** → le mar**ce**, l'arancia → le aran**ce**`,
+      cards: PL([
+        ['il parco', 'parchi', 'i'], ['il greco', 'greci', 'i'], ['il dialogo', 'dialoghi', 'i'], ['lo scorcio', 'scorci', 'gli'],
+        ['il chimico', 'chimici', 'i'], ['il ronzio', 'ronzii', 'i'], ['l\'asparago', 'asparagi', 'gli'], ['il principio', 'principi', 'i'],
+        ['il traffico', 'traffici', 'i'], ['il negozio', 'negozi', 'i'], ['la marcia', 'marce', 'le'], ['il cigolio', 'cigolii', 'i'],
+        ['l\'amica', 'amiche', 'le'], ['l\'amico', 'amici', 'gli'], ['la camicia', 'camicie', 'le'], ['lo zio', 'zii', 'gli'],
+      ], 'zobacz zasadę 📖'),
+    },
+    {
+      id: 'stare-chiamarsi', kind: 'grammar', name: 'STARE i CHIAMARSI', emoji: '🙋', lesson: 'Plurale_Fonetica (Preply) · ćw. 9–10',
+      notes: `## STARE – mieć się, czuć się, przebywać (nieregularny)
+- io **sto** · tu **stai** · lui/lei **sta** · noi **stiamo** · voi **state** · loro **stanno**
+- **Come stai?** – Jak się masz? · **Sto bene / male / così così** – dobrze / źle / tak sobie
+- **stare a casa** – siedzieć w domu
+## CHIAMARSI – nazywać się (czasownik zwrotny)
+Jak polskie „nazywam **się**”: przed czasownikiem stoi zaimek zwrotny.
+- io **mi** chiamo · tu **ti** chiami · lui/lei **si** chiama
+- noi **ci** chiamiamo · voi **vi** chiamate · loro **si** chiamano
+- **Come ti chiami?** – Jak masz na imię? · **Come si chiama?** – Jak się Pan/Pani nazywa? / Jak on/ona ma na imię?
+## Wymowa
+**chi** = „ki”: mi **chiamo** = „mi kiamo”.`,
+      cards: W([
+        ['io sto', 'ja mam się / jestem'], ['tu stai', 'ty masz się'], ['lui / lei sta', 'on / ona ma się'],
+        ['noi stiamo', 'my mamy się'], ['voi state', 'wy macie się'], ['loro stanno', 'oni mają się'],
+        ['io mi chiamo', 'nazywam się'], ['tu ti chiami', 'nazywasz się'], ['lui / lei si chiama', 'on / ona nazywa się'],
+        ['noi ci chiamiamo', 'nazywamy się'], ['voi vi chiamate', 'nazywacie się'], ['loro si chiamano', 'oni nazywają się'],
+        ['così così', 'tak sobie'],
+      ]).concat([
+        { type: 'c', c: 'Come ___ i tuoi amici?', a: 'si chiamano', h: 'chiamarsi', pl: 'Jak się nazywają twoi przyjaciele?' },
+        { type: 'c', c: 'Il mio amico ___ Said.', a: 'si chiama', h: 'chiamarsi', pl: 'Mój przyjaciel nazywa się Said.' },
+        { type: 'c', c: 'La mia amica ___ Fatima.', a: 'si chiama', h: 'chiamarsi', pl: 'Moja przyjaciółka nazywa się Fatima.' },
+        { type: 'c', c: 'Voi, come ___?', a: 'vi chiamate', h: 'chiamarsi', pl: 'Jak się nazywacie?' },
+        { type: 'c', c: 'Noi ___ Carlo e Stefano.', a: 'ci chiamiamo', h: 'chiamarsi', pl: 'Nazywamy się Carlo i Stefano.' },
+        { type: 'c', c: 'Tu, come ___?', a: 'ti chiami', h: 'chiamarsi', pl: 'Jak się nazywasz?' },
+        { type: 'c', c: 'Io ___ Pedro.', a: 'mi chiamo', h: 'chiamarsi', pl: 'Nazywam się Pedro.' },
+        { type: 'c', c: 'Come ___ i tuoi figli?', a: 'stanno', h: 'stare', pl: 'Jak się mają twoje dzieci?' },
+        { type: 'c', c: 'Olga non ___ molto bene.', a: 'sta', h: 'stare', pl: 'Olga nie czuje się zbyt dobrze.' },
+        { type: 'c', c: 'Tu come ___?', a: 'stai', h: 'stare', pl: 'A ty jak się masz?' },
+        { type: 'c', c: 'Oggi io ___ così così, sono stanco.', a: 'sto', h: 'stare', pl: 'Dziś mam się tak sobie, jestem zmęczony.' },
+        { type: 'c', c: 'Voi ___ bene o male?', a: 'state', h: 'stare', pl: 'Macie się dobrze czy źle?' },
+        { type: 'c', c: 'Noi ___ a casa tutto il giorno.', a: 'stiamo', h: 'stare', pl: 'Siedzimy w domu cały dzień.' },
+        { type: 'say', it: 'Come stai? Oggi sto così così, sono stanco.', pl: 'Jak się masz? Dziś tak sobie, jestem zmęczony.' },
+      ]),
     },
   ],
 };
 </script>
-<script>/* Mój Włoski — aplikacja do codziennej nauki włoskiego (PWA, offline, bez serwera) */
+<script>/* Mój Włoski — aplikacja do codziennej nauki włoskiego (PWA, offline, bez serwera) · v2 */
 'use strict';
 
 // ---------- helpers ----------
@@ -542,11 +830,7 @@ const dayKey = (n = today()) => new Date(n * 864e5).toISOString().slice(0, 10);
 const fmtDay = (n) => { const d = new Date(n * 864e5); return `${d.getUTCDate()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
 const weekKey = (n = today()) => { const dow = (new Date(n * 864e5).getUTCDay() + 6) % 7; return dayKey(n - dow); };
 const uid = () => Math.random().toString(36).slice(2, 9);
-
-function toast(msg, ms = 2200) {
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
-  document.body.appendChild(t); setTimeout(() => t.remove(), ms);
-}
+function toast(msg, ms = 2200) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); }
 
 // ---------- Italian numbers & time ----------
 const U = ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci', 'undici', 'dodici', 'tredici', 'quattordici', 'quindici', 'sedici', 'diciassette', 'diciotto', 'diciannove'];
@@ -559,15 +843,11 @@ function numRaw(n) {
   const m = Math.floor(n / 1e6), r = n % 1e6; const w = m === 1 ? 'un milione' : numRaw(m) + ' milioni'; return r ? w + ' ' + numRaw(r) : w;
 }
 function numIt(n) { n = Math.floor(Math.abs(n)); let w = numRaw(n); if (n > 20 && n % 10 === 3 && n % 100 !== 13) w = w.replace(/tre$/, 'tré'); return w; }
-
 function hourBases(h) {
   h = ((h % 24) + 24) % 24; const out = [];
   if (h === 0) out.push('è mezzanotte');
   else if (h === 12) out.push('è mezzogiorno', 'sono le dodici');
-  else {
-    const x = h % 12; out.push(x === 1 ? "è l'una" : 'sono le ' + numIt(x));
-    if (h > 12) out.push(h === 13 ? 'sono le tredici' : 'sono le ' + numIt(h));
-  }
+  else { const x = h % 12; out.push(x === 1 ? "è l'una" : 'sono le ' + numIt(x)); if (h > 12) out.push(h === 13 ? 'sono le tredici' : 'sono le ' + numIt(h)); }
   return out;
 }
 function timeForms(h, m) {
@@ -575,30 +855,23 @@ function timeForms(h, m) {
   if (m === 0) return hourBases(h);
   const after = m === 15 ? ['e un quarto', 'e quindici'] : m === 30 ? ['e mezza', 'e mezzo', 'e trenta'] : m === 45 ? ['e quarantacinque', 'e tre quarti'] : ['e ' + numIt(m)];
   hourBases(h).forEach((b) => after.forEach((a) => forms.push(b + ' ' + a)));
-  if (m > 30) {
-    const before = m === 45 ? ['meno un quarto', 'meno quindici'] : ['meno ' + numIt(60 - m)];
-    hourBases(h + 1).forEach((b) => before.forEach((a) => forms.push(b + ' ' + a)));
-  }
+  if (m > 30) { const before = m === 45 ? ['meno un quarto', 'meno quindici'] : ['meno ' + numIt(60 - m)]; hourBases(h + 1).forEach((b) => before.forEach((a) => forms.push(b + ' ' + a))); }
   return forms;
 }
 const pad2 = (n) => String(n).padStart(2, '0');
 
 // ---------- text comparison ----------
 function norm(s) {
-  s = String(s || '').toLowerCase().replace(/[’`´‘]/g, "'");
+  s = String(s || '').toLowerCase().replace(/ł/g, 'l').replace(/[’`´‘]/g, "'");
   s = s.replace(/(\d{1,2})[:.](\d{2})/g, (_, a, b) => `${a} e ${+b}`);
   s = s.replace(/\d+/g, (d) => numIt(+d));
-  s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   return s.replace(/'/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 function lev(a, b) {
   if (a === b) return 0; if (!a.length) return b.length; if (!b.length) return a.length;
   let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    const cur = [i];
-    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    prev = cur;
-  }
+  for (let i = 1; i <= a.length; i++) { const cur = [i]; for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
   return prev[b.length];
 }
 const sim = (a, b) => { a = norm(a); b = norm(b); return 1 - lev(a, b) / Math.max(a.length, b.length, 1); };
@@ -608,7 +881,7 @@ function variants(target) {
   String(target).split('/').map((x) => x.trim()).filter(Boolean).forEach((t) => {
     const clean = t.replace(/\s*[(\[].*?[)\]]\s*/g, ' ').replace(/[?!.…]+$/g, '').trim();
     out.push({ t: clean, art: false });
-    if (ART.test(clean)) out.push({ t: clean.replace(ART, ''), art: true });
+    if (ART.test(clean) && clean.replace(ART, '')) out.push({ t: clean.replace(ART, ''), art: true });
   });
   return out;
 }
@@ -624,12 +897,16 @@ function evaluate(answer, targets, speech = false) {
   else if (best.level === 'ok' && !speech && /[àèéìòù]/i.test(best.t) && !/[àèéìòù]/i.test(answer)) best.note = 'Uwaga na akcent: ' + best.t;
   return best;
 }
+function evalPl(ans, pl) {
+  const a = norm(ans); if (!a) return { score: 0, level: 'bad' };
+  const parts = [pl].concat(String(pl).split(/\s*(?:\/|,|;| lub | albo )\s*/)).map((x) => norm(x.replace(/\(.*?\)/g, ''))).filter(Boolean);
+  let best = 0;
+  for (const p of parts) { let sc = 1 - lev(a, p) / Math.max(a.length, p.length, 1); if (a.length >= 3 && (p.includes(a) || a.includes(p))) sc = Math.max(sc, 0.85); best = Math.max(best, sc); }
+  return { score: best, level: best >= 0.8 ? 'ok' : best >= 0.6 ? 'mid' : 'bad' };
+}
 function wordDiff(heard, target) {
   const h = new Set(norm(heard).split(' '));
-  return String(target).split(/(\s+)/).map((w) => {
-    if (!w.trim()) return w; const n = norm(w); if (!n) return esc(w);
-    return `<span class="${h.has(n) ? 'w-ok' : 'w-bad'}">${esc(w)}</span>`;
-  }).join('');
+  return String(target).split(/(\s+)/).map((w) => { if (!w.trim()) return w; const n = norm(w); if (!n) return esc(w); return `<span class="${h.has(n) ? 'w-ok' : 'w-bad'}">${esc(w)}</span>`; }).join('');
 }
 
 // ---------- storage ----------
@@ -637,33 +914,31 @@ const KEY = 'mojwloski_v1';
 let S;
 function defaults() {
   return {
-    v: 1, created: today(), cards: {}, topics: {}, order: [], packs: {}, days: {}, journal: {},
+    v: 1, created: today(), cards: {}, topics: {}, order: [], packs: {}, days: {}, journal: {}, focus: [],
     skills: { time: { n: 0, ok: 0 }, num: { n: 0, ok: 0, lvl: 1 } },
-    settings: { name: 'Damian', goal: 20, newPerDay: 15, remind: '20:00', rate: 0.9, voice: '', speech: 'auto', genTime: true, genNum: true, weekGoal: 5 },
+    settings: { name: 'Damian', goal: 20, newPerDay: 15, remind: '20:00', rate: 0.9, voice: '', speech: 'auto', genTime: true, genNum: true, weekGoal: 5, flipType: true, hard: true, focusOn: false },
     onboarded: false,
   };
 }
-function load() {
-  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
-  if (!S || !S.cards) S = defaults();
+function fixup() {
   const d = defaults(); S.settings = Object.assign(d.settings, S.settings); S.skills = Object.assign(d.skills, S.skills);
-  S.journal = S.journal || {}; S.days = S.days || {};
+  S.journal = S.journal || {}; S.days = S.days || {}; S.focus = S.focus || [];
+  Object.values(S.cards).forEach((c) => { if (c.done === undefined) c.done = false; });
   importPack(BUILTIN_PACK, { silent: true });
 }
+function load() { try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; } if (!S || !S.cards) S = defaults(); fixup(); }
 let saveTimer;
 function save(now) {
   clearTimeout(saveTimer);
   const doSave = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Nie udało się zapisać danych (pamięć pełna?)'); } };
   if (now) doSave(); else saveTimer = setTimeout(doSave, 400);
 }
-function dayStat(n = today()) {
-  const k = dayKey(n);
-  return S.days[k] || (S.days[k] = { sec: 0, n: 0, ok: 0, nw: 0, sp: 0, spn: 0 });
-}
+function dayStat(n = today()) { const k = dayKey(n); return S.days[k] || (S.days[k] = { sec: 0, n: 0, ok: 0, nw: 0, sp: 0, spn: 0 }); }
 const peekDay = (n) => S.days[dayKey(n)] || { sec: 0, n: 0, ok: 0, nw: 0, sp: 0, spn: 0 };
 
 // ---------- packs ----------
 const VALID = { w: 1, c: 1, ch: 1, qa: 1, say: 1 };
+const KINDS = { vocab: '📝 Słownictwo', grammar: '🧠 Gramatyka', speak: '🗣️ Mówienie' };
 function importPack(pack, { silent } = {}) {
   if (!pack || !Array.isArray(pack.topics)) throw new Error('Brak listy "topics" w pakiecie.');
   const pid = String(pack.pack || 'pakiet-' + uid()).replace(/[^\w-]/g, '-');
@@ -673,8 +948,10 @@ function importPack(pack, { silent } = {}) {
   pack.topics.forEach((tp, ti) => {
     const tid = String(tp.id || pid + '-' + ti).replace(/[^\w-]/g, '-');
     const ex = S.topics[tid];
+    const hasGrammar = (tp.cards || []).some((c) => c.type === 'c' || c.type === 'ch');
     S.topics[tid] = Object.assign(ex || { id: tid, mastered: false, created: today(), src: pid }, {
       name: tp.name || ex?.name || 'Temat', emoji: tp.emoji || ex?.emoji || '📘', notes: tp.notes ?? ex?.notes ?? '', lesson: tp.lesson ?? ex?.lesson ?? '',
+      kind: KINDS[tp.kind] ? tp.kind : ex?.kind || (hasGrammar && tp.notes ? 'grammar' : 'vocab'),
     });
     if (!S.order.includes(tid)) S.order.push(tid);
     (tp.cards || []).forEach((c, ci) => {
@@ -705,8 +982,10 @@ function schedule(card, g) {
 const isNew = (c) => c.s.seen === 0;
 const active = (c) => !c.done && S.topics[c.t] && !S.topics[c.t].mastered;
 const allCards = () => Object.values(S.cards);
+const focusActive = () => S.settings.focusOn && S.focus.filter((id) => S.topics[id]).length > 0;
+const inFocus = (c) => !focusActive() || S.focus.includes(c.t);
 function counts() {
-  const t = today(), cs = allCards().filter(active);
+  const t = today(), cs = allCards().filter((c) => active(c) && inFocus(c));
   const due = cs.filter((c) => !isNew(c) && c.s.due <= t).length;
   const nw = cs.filter(isNew).length;
   const left = Math.max(0, S.settings.newPerDay - dayStat().nw);
@@ -724,10 +1003,11 @@ let voices = [];
 function loadVoices() { try { voices = speechSynthesis.getVoices().filter((v) => /^it/i.test(v.lang)); } catch (e) { voices = []; } }
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 function speak(text, slow) {
+  if (!text) return;
   if (!('speechSynthesis' in window)) { toast('Ta przeglądarka nie czyta tekstu na głos'); return; }
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text).replace(/_{2,}/g, '…').replace(/\s*\/\s*/g, ', '));
+    const u = new SpeechSynthesisUtterance(String(text).replace(/_{2,}/g, '…').replace(/\s*\/\s*/g, ', ').replace(/→/g, ','));
     u.lang = 'it-IT';
     const v = voices.find((x) => x.name === S.settings.voice) || voices.find((x) => /enhanced|premium|alice|federica/i.test(x.name)) || voices[0];
     if (v) u.voice = v;
@@ -747,11 +1027,7 @@ function listen(onInterim) {
       const rec = new SR(); currentRec = rec;
       rec.lang = 'it-IT'; rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = false;
       let finals = [];
-      rec.onresult = (e) => {
-        const res = e.results[e.results.length - 1];
-        if (res.isFinal) { finals = [...res].map((a) => a.transcript); }
-        else onInterim && onInterim(res[0].transcript);
-      };
+      rec.onresult = (e) => { const res = e.results[e.results.length - 1]; if (res.isFinal) finals = [...res].map((a) => a.transcript); else onInterim && onInterim(res[0].transcript); };
       rec.onerror = (e) => { currentRec = null; if (/not-allowed|service-not-allowed|audio-capture/.test(e.error)) { srBroken = true; reject(new Error('blocked')); } else reject(new Error(e.error)); };
       rec.onend = () => { currentRec = null; resolve(finals); };
       rec.start();
@@ -765,11 +1041,7 @@ const idb = {
   open() {
     if (this.db) return Promise.resolve(this.db);
     return new Promise((res, rej) => {
-      try {
-        const r = indexedDB.open('mojwloski', 1);
-        r.onupgradeneeded = () => r.result.createObjectStore('files', { keyPath: 'id' });
-        r.onsuccess = () => { this.db = r.result; res(this.db); }; r.onerror = () => rej(r.error);
-      } catch (e) { rej(e); }
+      try { const r = indexedDB.open('mojwloski', 1); r.onupgradeneeded = () => r.result.createObjectStore('files', { keyPath: 'id' }); r.onsuccess = () => { this.db = r.result; res(this.db); }; r.onerror = () => rej(r.error); } catch (e) { rej(e); }
     });
   },
   async tx(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('files', mode); const st = t.objectStore('files'); const out = fn(st); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }); },
@@ -780,20 +1052,13 @@ const idb = {
 function shrinkImage(file) {
   return new Promise((res) => {
     const url = URL.createObjectURL(file); const img = new Image();
-    img.onload = () => {
-      const k = Math.min(1, 1600 / Math.max(img.width, img.height)); const c = document.createElement('canvas');
-      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      c.toBlob((b) => { URL.revokeObjectURL(url); res(b || file); }, 'image/jpeg', 0.78);
-    };
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => { URL.revokeObjectURL(url); res(b || file); }, 'image/jpeg', 0.78); };
     img.onerror = () => res(file); img.src = url;
   });
 }
 async function addFiles(tid, files) {
   let n = 0;
-  for (const f of files) {
-    const blob = f.type.startsWith('image/') ? await shrinkImage(f) : f;
-    try { await idb.put({ id: uid(), topic: tid, name: f.name, type: f.type || blob.type, blob, at: Date.now() }); n++; } catch (e) { toast('Nie udało się zapisać pliku'); }
-  }
+  for (const f of files) { const blob = f.type.startsWith('image/') ? await shrinkImage(f) : f; try { await idb.put({ id: uid(), topic: tid, name: f.name, type: f.type || blob.type, blob, at: Date.now() }); n++; } catch (e) { toast('Nie udało się zapisać pliku'); } }
   return n;
 }
 
@@ -807,22 +1072,18 @@ setInterval(() => {
     const lb = $('#sessmin'); if (lb) lb.textContent = Math.floor(dayStat().sec / 60) + '/' + S.settings.goal + ' min';
   }
 }, 1000);
-function streak() {
-  let n = 0, d = today(); const goal = S.settings.goal * 60;
-  if (peekDay(d).sec < goal) d--;
-  while (peekDay(d).sec >= goal) { n++; d--; }
-  return n;
-}
+function streak() { let n = 0, d = today(); const goal = S.settings.goal * 60; if (peekDay(d).sec < goal) d--; while (peekDay(d).sec >= goal) { n++; d--; } return n; }
 
 // ---------- router ----------
 let tab = 'home';
 const app = () => $('#app');
 function go(t) { tab = t; inSession = false; if (currentRec) try { currentRec.abort(); } catch (e) {} render(); window.scrollTo(0, 0); }
+const TABMAP = { topic: 'library', add: 'library', settings: 'home' };
 function render() {
-  const views = { home: viewHome, library: viewLibrary, add: viewAdd, stats: viewStats, session: viewSession, topic: viewTopic, settings: viewSettings };
+  const views = { home: viewHome, train: viewTrain, rules: viewRules, library: viewLibrary, add: viewAdd, stats: viewStats, session: viewSession, topic: viewTopic, settings: viewSettings };
   (views[tab] || viewHome)();
   $('#tabbar').style.display = tab === 'session' ? 'none' : '';
-  $$('#tabbar button').forEach((b) => b.classList.toggle('on', b.dataset.t === tab || (tab === 'topic' && b.dataset.t === 'library') || (tab === 'settings' && b.dataset.t === 'home')));
+  $$('#tabbar button').forEach((b) => b.classList.toggle('on', b.dataset.t === (TABMAP[tab] || tab)));
 }
 
 // ---------- HOME ----------
@@ -838,45 +1099,99 @@ function viewHome() {
   const acc = ds.n ? Math.round(ds.ok / ds.n * 100) : null;
   const say = allCards().filter((x) => x.type === 'say' && x.it.includes(' '));
   const ph = say.length ? say[today() % say.length] : null;
-  const lastTopic = S.order.slice().reverse().map((id) => S.topics[id]).find((t) => t && t.src !== 'start-a0') || null;
+  const fa = focusActive();
   app().innerHTML = `
   <div class="row between"><div><div class="muted small">${new Date().toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
   <h1>${greeting()}${S.settings.name ? ', ' + esc(S.settings.name) : ''}!</h1></div>
   <button class="icon-btn" id="gear" aria-label="Ustawienia">⚙️</button></div>
   ${!S.onboarded ? `<div class="card" style="border-color:var(--accent)"><h3>Pierwsze kroki 🇮🇹</h3>
-    <p class="small">1. <b>Safari → Udostępnij → „Do ekranu początkowego”</b> – aplikacja będzie działać offline jak zwykła apka.<br>
+    <p class="small">1. <b>Safari → Udostępnij → „Do ekranu głównego”</b> – aplikacja działa offline jak zwykła apka.<br>
     2. <b>Ustawienia iPhone → Ogólne → Klawiatura → Klawiatury → dodaj „Włoski”</b>, żeby dyktowanie rozumiało włoski.<br>
     3. Ustaw wieczorne przypomnienie: ⚙️ → <b>Przypomnienie</b>.</p>
     <button class="btn sm" id="onbOk">Gotowe, nie pokazuj</button></div>` : ''}
   <div class="card hero">${ring(ds.sec / (goal * 60), mins, 'z ' + goal + ' min')}
     <div class="grow"><div class="row wrap" style="gap:6px">
       <span class="chip gold">🔥 ${st} ${st === 1 ? 'dzień' : 'dni'}</span>
-      ${acc !== null ? `<span class="chip green">✓ ${acc}%</span>` : ''}</div>
+      ${acc !== null ? `<span class="chip green">✓ ${acc}%</span>` : ''}${fa ? `<span class="chip blue">🎯 ${S.focus.filter((id) => S.topics[id]).length} tem.</span>` : ''}</div>
       <p class="small" style="margin-top:8px"><b>${c.due}</b> do powtórki · <b>${c.newToday}</b> nowych na dziś</p>
       <button class="btn primary block" id="start" style="margin-top:8px">${mins >= goal ? 'Ćwicz dalej' : mins > 0 ? 'Kontynuuj' : 'Zacznij ' + goal + ' minut'} ▶</button></div></div>
+  ${fa ? `<p class="tiny muted" style="margin-top:-4px">Codzienna sesja obejmuje tylko wybrane tematy (🎯 Trening).</p>` : ''}
   <h2>Szybki trening</h2>
   <div class="quick">
+    <button data-go="train"><span>🎯</span><b>Wybierz temat</b><span>słówka lub gramatyka</span></button>
     <button data-q="speak"><span>🗣️</span><b>Mówienie</b><span>pytania i wymowa</span></button>
     <button data-q="time"><span>🕐</span><b>Godziny</b><span>Che ore sono?</span></button>
     <button data-q="num"><span>🔢</span><b>Liczby</b><span>słuchanie i pisanie</span></button>
     <button data-q="weak"><span>🎯</span><b>Najtrudniejsze</b><span>Twoje słabe punkty</span></button>
+    <button data-go="add"><span>➕</span><b>Dodaj lekcję</b><span>słówka, zdjęcia, PDF</span></button>
   </div>
   ${ph ? `<div class="card phrase"><div class="tiny" style="opacity:.85;font-weight:700;letter-spacing:.05em">FRASE DEL GIORNO</div>
     <div class="it">${esc(ph.it)}</div><div class="small" style="opacity:.9">${esc(ph.pl)}</div>
     <div class="row" style="margin-top:10px"><button class="btn sm" id="phs" style="background:rgba(255,255,255,.2);color:#fff">🔊 Posłuchaj</button>
-    <button class="btn sm" id="phl" style="background:rgba(255,255,255,.2);color:#fff">🐢 Wolno</button></div></div>` : ''}
-  ${lastTopic ? `<div class="card"><div class="muted small">Ostatnia lekcja</div><div class="row between"><h3>${esc(lastTopic.emoji)} ${esc(lastTopic.name)}</h3>
-    <button class="btn sm green" data-topic="${lastTopic.id}">Ćwicz</button></div></div>` : ''}`;
+    <button class="btn sm" id="phl" style="background:rgba(255,255,255,.2);color:#fff">🐢 Wolno</button></div></div>` : ''}`;
   $('#start').onclick = () => startSession({});
   $('#gear').onclick = () => go('settings');
   $('#onbOk') && ($('#onbOk').onclick = () => { S.onboarded = true; save(); render(); });
   $$('[data-q]').forEach((b) => b.onclick = () => startSession({ mode: b.dataset.q }));
+  $$('[data-go]').forEach((b) => b.onclick = () => go(b.dataset.go));
   $('#phs') && ($('#phs').onclick = () => speak(ph.it)); $('#phl') && ($('#phl').onclick = () => speak(ph.it, true));
-  $$('[data-topic]').forEach((b) => b.onclick = () => startSession({ topic: b.dataset.topic }));
+}
+
+// ---------- TRENING: wybór kategorii ----------
+let trainSel = null;
+function topicStats(tid) {
+  const t = today(), cs = allCards().filter((c) => c.t === tid); const st = { new: 0, learning: 0, mature: 0, mastered: 0, total: cs.length, seen: 0, ok: 0, due: 0 };
+  cs.forEach((c) => { st[cardStatus(c)]++; st.seen += c.s.seen; st.ok += c.s.ok; if (active(c) && !isNew(c) && c.s.due <= t) st.due++; }); return st;
+}
+function progBar(st) {
+  const t = st.total || 1; const seg = (v, col) => v ? `<i style="width:${v / t * 100}%;background:${col}"></i>` : '';
+  return `<div class="prog">${seg(st.mastered, 'var(--blue)')}${seg(st.mature, 'var(--green)')}${seg(st.learning, 'var(--gold)')}</div>`;
+}
+function viewTrain() {
+  if (!trainSel) trainSel = new Set(S.focus.filter((id) => S.topics[id]));
+  const topics = S.order.map((id) => S.topics[id]).filter(Boolean);
+  const group = (k) => topics.filter((t) => (t.kind || 'vocab') === k);
+  const row = (t) => { const st = topicStats(t.id); const on = trainSel.has(t.id);
+    return `<div class="pick ${on ? 'on' : ''}" data-id="${t.id}"><div class="box">${on ? '✓' : ''}</div><div class="em">${esc(t.emoji)}</div>
+    <div class="grow"><div class="row between"><b style="font-size:16px">${esc(t.name)}</b>${t.mastered ? '<span class="chip blue">opanowany</span>' : ''}</div>
+    <div class="tiny muted">${st.total} kart · ${st.new} nowych${st.due ? ` · <b style="color:var(--accent)">${st.due} do powtórki</b>` : ''}</div>${progBar(st)}</div></div>`; };
+  const sec = (k) => { const g = group(k); if (!g.length) return '';
+    return `<div class="row between" style="margin-top:20px"><h2 style="margin:0">${KINDS[k]}</h2><button class="chip" data-all="${k}">${g.every((t) => trainSel.has(t.id)) ? 'odznacz' : 'zaznacz wszystkie'}</button></div>
+    <div class="card" style="padding-top:4px;padding-bottom:4px">${g.map(row).join('')}</div>`; };
+  const n = trainSel.size;
+  app().innerHTML = `<h1>Trening</h1><p class="muted small">Zaznacz kategorie słówek i gramatyki, które chcesz ćwiczyć. W każdym temacie przycisk 📖 w ćwiczeniu pokazuje zasadę po polsku.</p>
+  ${sec('vocab')}${sec('grammar')}${sec('speak')}
+  <div class="row between card"><div><b>Używaj tego wyboru w codziennej sesji</b><div class="small muted">Codzienne 20 minut tylko z zaznaczonych tematów</div></div>
+  <label class="toggle"><input type="checkbox" id="fo" ${S.settings.focusOn ? 'checked' : ''}><span></span></label></div>
+  <div class="sticky-go"><button class="btn primary block" id="go" ${n ? '' : 'disabled'}>${n ? `Ćwicz wybrane (${n}) ▶` : 'Zaznacz co najmniej 1 temat'}</button>
+  ${n ? '<button class="linkbtn" id="clr" style="width:100%">Wyczyść wybór</button>' : ''}</div>`;
+  const persist = () => { S.focus = [...trainSel]; save(); };
+  $$('.pick').forEach((el) => el.onclick = () => { const id = el.dataset.id; trainSel.has(id) ? trainSel.delete(id) : trainSel.add(id); persist(); const y = scrollY; render(); scrollTo(0, y); });
+  $$('[data-all]').forEach((b) => b.onclick = () => { const g = group(b.dataset.all); const all = g.every((t) => trainSel.has(t.id)); g.forEach((t) => all ? trainSel.delete(t.id) : trainSel.add(t.id)); persist(); const y = scrollY; render(); scrollTo(0, y); });
+  $('#fo').onchange = (e) => { S.settings.focusOn = e.target.checked; save(); toast(e.target.checked ? 'Codzienna sesja: tylko wybrane tematy' : 'Codzienna sesja: wszystkie tematy'); };
+  $('#go').onclick = () => n && startSession({ topics: [...trainSel] });
+  $('#clr') && ($('#clr').onclick = () => { trainSel.clear(); persist(); render(); });
+}
+
+// ---------- ZASADY (gramatyka po polsku) ----------
+function viewRules() {
+  const ts = S.order.map((id) => S.topics[id]).filter((t) => t && t.notes);
+  const gr = ts.filter((t) => t.kind === 'grammar'), other = ts.filter((t) => t.kind !== 'grammar');
+  const item = (t) => `<details class="rule" data-id="${t.id}"><summary><span class="em">${esc(t.emoji)}</span><span class="grow">${esc(t.name)}<div class="tiny muted" style="font-weight:500">${esc(t.lesson || '')}</div></span><span class="muted">›</span></summary>
+    <div class="body notes">${md(t.notes)}<div class="row" style="gap:8px;margin-top:12px"><button class="btn sm green grow" data-pr="${t.id}">Ćwicz ten temat ▶</button><button class="btn sm ghost" data-tp="${t.id}">Karty</button></div></div></details>`;
+  app().innerHTML = `<h1>Zasady</h1><p class="muted small">Gramatyka wyjaśniona po polsku. Stuknij temat, żeby rozwinąć.</p>
+  <h2>🧠 Gramatyka</h2>${gr.map(item).join('') || '<div class="empty">Brak</div>'}
+  ${other.length ? `<h2>📝 Ściągi do słownictwa</h2>${other.map(item).join('')}` : ''}`;
+  $$('[data-pr]').forEach((b) => b.onclick = () => startSession({ topics: [b.dataset.pr] }));
+  $$('[data-tp]').forEach((b) => b.onclick = () => { curTopic = b.dataset.tp; go('topic'); });
+}
+function showRule(tid) {
+  const t = S.topics[tid]; if (!t || !t.notes) return;
+  modal(`<div class="row between"><h3>${esc(t.emoji)} ${esc(t.name)}</h3><button class="icon-btn" id="x">✕</button></div><div class="notes">${md(t.notes)}</div>`, (m) => { $('#x', m).onclick = () => m.remove(); });
 }
 
 // ---------- SESSION ----------
-let Q = null; // session
+let Q = null;
 function buildQueue(opts) {
   const t = today(), cs = allCards().filter(active);
   let items = [];
@@ -892,11 +1207,11 @@ function buildQueue(opts) {
     const seen = cs.filter((c) => !isNew(c)).sort((a, b) => (b.s.l - a.s.l) || (a.s.ef - b.s.ef) || (a.s.ok / a.s.seen - b.s.ok / b.s.seen));
     return shuffle(seen.slice(0, 20)).map((c) => ({ card: c, practice: c.s.due > t }));
   }
-  const pool = opts.topic ? cs.filter((c) => c.t === opts.topic) : cs;
+  const sel = opts.topics && opts.topics.length ? opts.topics : null;
+  const pool = sel ? cs.filter((c) => sel.includes(c.t)) : cs.filter(inFocus);
   const due = shuffle(pool.filter((c) => !isNew(c) && c.s.due <= t));
   let fresh = pool.filter(isNew);
-  const allowance = opts.extraNew || (opts.topic ? 25 : Math.max(0, S.settings.newPerDay - dayStat().nw));
-  // misz-masz: nowe karty rotacyjnie z tematów, zaczynając od najnowszej lekcji
+  const allowance = opts.extraNew || (sel ? 20 : Math.max(0, S.settings.newPerDay - dayStat().nw));
   const byTopic = {}; fresh.forEach((c) => (byTopic[c.t] = byTopic[c.t] || []).push(c));
   const tOrder = S.order.slice().reverse().filter((id) => byTopic[id]);
   fresh = []; let i = 0;
@@ -906,35 +1221,38 @@ function buildQueue(opts) {
     if (di < due.length) items.push({ card: due[di++] }); if (di < due.length) items.push({ card: due[di++] });
     if (ni < fresh.length) items.push({ card: fresh[ni++] });
   }
-  if (opts.topic && items.length < 10) items = items.concat(shuffle(pool.filter((c) => !items.some((x) => x.card === c))).slice(0, 12 - items.length).map((c) => ({ card: c, practice: true })));
-  if (!opts.topic) {
+  if (sel && items.length < 15) items = items.concat(shuffle(pool.filter((c) => !items.some((x) => x.card === c))).slice(0, 15 - items.length).map((c) => ({ card: c, practice: !isNew(c) })));
+  if (!sel) {
     const gens = [S.settings.genTime && 'time', S.settings.genNum && 'num'].filter(Boolean);
     if (gens.length) { const out = []; items.forEach((it, k) => { out.push(it); if (k % 6 === 5) out.push({ gen: gens[(k / 6 | 0) % gens.length] }); }); if (items.length < 6) out.push({ gen: gens[0] }); items = out; }
   }
   return items;
 }
-function practiceQueue() {
-  const t = today(); const cs = allCards().filter((c) => active(c) && !isNew(c));
+function practiceQueue(topics) {
+  const t = today(); const cs = allCards().filter((c) => active(c) && !isNew(c) && (topics ? topics.includes(c.t) : inFocus(c)));
   const w = cs.map((c) => ({ c, k: Math.random() * (1 + c.s.l * 2 + (3 - c.s.ef)) })).sort((a, b) => b.k - a.k).slice(0, 15).map((x) => ({ card: x.c, practice: x.c.s.due > t }));
-  const gens = [S.settings.genTime && 'time', S.settings.genNum && 'num'].filter(Boolean);
+  const gens = topics ? [] : [S.settings.genTime && 'time', S.settings.genNum && 'num'].filter(Boolean);
   if (gens.length) w.splice(5, 0, { gen: gens[0] }), w.splice(11, 0, { gen: pick(gens) });
   return w;
 }
 function startSession(opts) {
   const queue = buildQueue(opts);
-  if (!queue.length) { if (!opts.mode && !opts.topic) { Q = { queue: practiceQueue(), i: 0, opts, n: 0, ok: 0, extra: true }; if (!Q.queue.length) return toast('Brak kart – dodaj materiał w zakładce Dodaj'); } else return toast('Brak kart w tym trybie'); }
-  else Q = { queue, i: 0, opts, n: 0, ok: 0 };
+  if (!queue.length) {
+    const pq = (!opts.mode) ? practiceQueue(opts.topics) : [];
+    if (!pq.length) return toast(opts.topics ? 'W wybranych tematach nie ma aktywnych kart' : 'Brak kart w tym trybie');
+    Q = { queue: pq, i: 0, opts, n: 0, ok: 0, extra: true };
+  } else Q = { queue, i: 0, opts, n: 0, ok: 0 };
   tab = 'session'; inSession = true; render();
 }
 function chooseMode(item) {
   const c = item.card; if (item.forceMode) return item.forceMode;
   const r = c.s.r;
-  if (c.type === 'w') {
-    if (item.relearn) return pick(['flip', 'type']);
-    if (isNew(c)) return 'flip';
-    if (r <= 1) return pick(['choice', 'listen', 'flip']);
-    return pick(['type', 'type', 'speak', 'speak', 'listen', 'choice']);
+  if (S.settings.hard) {
+    if (c.type === 'w') return isNew(c) || item.relearn ? 'flip' : pick(['flip', 'flip', 'type', 'type', 'speak', 'listenT']);
+    if (c.type === 'c') return isNew(c) || r < 1 ? 'type' : pick(['type', 'type', 'speakc']);
+    if (c.type === 'ch') return 'type';
   }
+  if (c.type === 'w') { if (item.relearn) return pick(['flip', 'type']); if (isNew(c)) return 'flip'; if (r <= 1) return pick(['choice', 'listen', 'flip']); return pick(['type', 'type', 'speak', 'speak', 'listen', 'choice', 'flip']); }
   if (c.type === 'c') return isNew(c) || r < 1 ? 'choice' : pick(['type', 'type', 'speakc']);
   if (c.type === 'ch') return 'choice';
   if (c.type === 'qa') return 'qa';
@@ -946,8 +1264,7 @@ function sessionHeader(title) {
   return `<div class="sess-top"><button class="icon-btn" id="quit" aria-label="Zakończ">✕</button>
   <div class="bar"><i id="sessbar" style="width:${Math.min(100, ds.sec / (S.settings.goal * 60) * 100)}%"></i></div>
   <span class="small muted" id="sessmin" style="min-width:64px;text-align:right">${Math.floor(ds.sec / 60)}/${S.settings.goal} min</span></div>
-  <div class="row between"><span class="kind" style="font-size:13px;font-weight:700;color:var(--muted)">${title}</span>
-  <span class="small muted">${Q.i + 1}/${Q.queue.length}${Q.extra ? ' · runda dodatkowa' : ''}</span></div>`;
+  <div class="row between"><span class="kind">${title}</span><span class="small muted">${Q.i + 1}/${Q.queue.length}${Q.extra ? ' · runda dodatkowa' : ''}</span></div>`;
 }
 function topicChip(c) { const t = S.topics[c.t]; return t ? `<span class="chip">${esc(t.emoji)} ${esc(t.name)}</span>` : ''; }
 function viewSession() {
@@ -957,18 +1274,18 @@ function viewSession() {
   if (item.gen === 'time') return exTime(item);
   if (item.gen === 'num') return exNum(item);
   item.mode = item.mode || chooseMode(item);
-  const fn = { flip: exFlip, choice: exChoice, listen: exListen, type: exType, speak: exSpeak, speakc: exSpeakCloze, qa: exQA, say: exSay }[item.mode] || exFlip;
+  const fn = { flip: exFlip, choice: exChoice, listen: exListen, listenT: exListenType, type: exType, speak: exSpeak, speakc: exSpeakCloze, qa: exQA, say: exSay }[item.mode] || exFlip;
   fn(item);
 }
 function wireCommon(item) {
   $('#quit').onclick = () => { save(true); Q.i = Q.queue.length; Q.quit = true; render(); };
   const m = $('#master'); if (m) m.onclick = () => { item.card.done = true; save(); toast('✓ Oznaczone jako opanowane – nie będzie się pojawiać'); next(null, item, true); };
+  const r = $('#rule'); if (r) r.onclick = () => showRule(item.card.t);
   $$('[data-say]').forEach((b) => b.onclick = () => speak(b.dataset.say, b.dataset.slow === '1'));
 }
-const tools = (c, sayText) => `<div class="tools">${sayText ? `<div class="row"><button class="btn sm ghost" data-say="${esc(sayText)}">🔊</button><button class="btn sm ghost" data-say="${esc(sayText)}" data-slow="1">🐢</button></div>` : '<span></span>'}
+const tools = (c, sayText) => `<div class="tools"><div class="row" style="gap:6px">${sayText ? `<button class="btn sm ghost" data-say="${esc(sayText)}">🔊</button><button class="btn sm ghost" data-say="${esc(sayText)}" data-slow="1">🐢</button>` : ''}
+  ${c && S.topics[c.t]?.notes ? '<button class="btn sm ghost" id="rule">📖 Zasada</button>' : ''}</div>
   ${c ? `<button class="linkbtn" id="master">✓ Znam to – nie pokazuj</button>` : ''}</div>`;
-
-// grading: g = 0..3 ; spoken score optional
 function next(g, item, skip) {
   const ds = dayStat();
   if (!skip && item.card && g !== null) {
@@ -981,25 +1298,45 @@ function next(g, item, skip) {
     }
     if (g === 0 && !item.relearn) { const pos = Math.min(Q.queue.length, Q.i + 4); Q.queue.splice(pos, 0, { card: c, relearn: true }); }
   }
-  save(); Q.i++;
-  if (Q.i >= Q.queue.length && !Q.quit) {
-    // ciągłość: jeśli nie osiągnięto celu, dokładamy rundę dodatkową
-  }
-  render(); window.scrollTo(0, 0);
+  save(); Q.i++; render(); window.scrollTo(0, 0);
 }
 function recordSpeech(score) { const ds = dayStat(); ds.sp += Math.round(score * 100); ds.spn++; }
+function category(c) { const t = S.topics[c.t]; return `<div class="sub" style="margin-top:6px">Kategoria: <b>${esc(t ? t.name : '')}</b>${c.h ? ` · podpowiedź: <b>${esc(c.h)}</b>` : ''}</div>`; }
+const hintBtn = () => `<button class="linkbtn" id="hint4" style="display:block;margin-top:6px">💡 Podpowiedź – pokaż opcje (karta liczy się jako trudna)</button>`;
+function wireHint(item, dir) {
+  const b = $('#hint4'); if (!b) return;
+  b.onclick = () => { const c = item.card; item.hinted = c.type === 'w' ? (dir === 'pl' ? 'pl' : 'it') : true; item.mode = item.mode === 'listenT' ? 'listen' : 'choice'; render(); };
+}
 
 // --- flip (fiszka) ---
 function exFlip(item) {
-  const c = item.card; const front = c.type === 'w' ? c.it : c.type === 'say' ? c.it : c.c || c.q;
+  const c = item.card; const front = c.type === 'w' || c.type === 'say' ? c.it : c.c || c.q;
   const back = c.type === 'w' ? c.pl : c.pl || c.a || c.m;
+  const typePl = S.settings.flipType && (c.type === 'w' || c.type === 'say') && !!back;
   app().innerHTML = `${sessionHeader(isNew(c) ? 'Nowe słowo' : 'Fiszka')}<div class="ex">
   <div class="row" style="margin-top:8px">${topicChip(c)}${isNew(c) ? '<span class="chip accent">nowe</span>' : ''}</div>
   <div class="prompt">${esc(front)}</div>
   <div id="rev" class="reveal" style="display:none"><div class="sub">tłumaczenie</div><div style="font-size:21px;font-weight:600">${esc(back)}</div></div>
   ${tools(c, front)}
-  <div class="footer-actions" id="act"><button class="btn primary block" id="show">Pokaż odpowiedź</button></div></div>`;
-  wireCommon(item); speak(front);
+  ${typePl ? `${category(c)}<div class="answer"><input type="text" id="ans" autocomplete="off" autocorrect="off" spellcheck="false" lang="pl" placeholder="wpisz tłumaczenie po polsku…"></div>${c.type === 'w' && !isNew(c) ? hintBtn() : ''}
+  <div class="footer-actions" id="act"><button class="btn primary block" id="chk">Sprawdź</button><button class="linkbtn" id="show">${isNew(c) ? 'Nie znam – pokaż' : 'Nie wiem – pokaż'}</button></div></div>`
+  : `<div class="footer-actions" id="act"><button class="btn primary block" id="show">Pokaż odpowiedź</button></div></div>`}`;
+  wireCommon(item); speak(front); if (typePl) wireHint(item, 'pl');
+  if (typePl) {
+    const chk = () => {
+      const inp = $('#ans'); if (inp.disabled) return; inp.disabled = true;
+      const r = evalPl(inp.value, back); $('#rev').style.display = '';
+      const g = r.level === 'ok' ? 2 : r.level === 'mid' ? 1 : 0;
+      $('#act').innerHTML = `<div class="fb ${r.level}"><b class="t">${r.level === 'ok' ? pick(['Perfetto! 🎉', 'Bravo! 👏', 'Esatto!']) : r.level === 'mid' ? 'Prawie! 👌' : 'Jeszcze nie 🙂'}</b>
+        ${inp.value.trim() ? `<div class="small">Twoja odpowiedź: <i>${esc(inp.value)}</i></div>` : ''}<div style="margin-top:4px">Poprawnie: <b>${esc(back)}</b></div></div>
+        <button class="btn ${g ? 'green' : 'primary'} block" id="nx">Dalej →</button>
+        ${g < 2 && inp.value.trim() ? '<button class="linkbtn" id="ovr">Miałem rację (synonim / inna forma) – zalicz</button>' : ''}`;
+      $('#nx').onclick = () => next(g, item); $('#ovr') && ($('#ovr').onclick = () => next(2, item));
+    };
+    $('#chk').onclick = chk; $('#ans').onkeydown = (e) => { if (e.key === 'Enter') chk(); };
+    $('#show').onclick = () => { $('#ans').value = ''; chk(); };
+    return;
+  }
   $('#show').onclick = () => {
     $('#rev').style.display = '';
     $('#act').innerHTML = `<div class="grades" style="padding-top:0">
@@ -1017,14 +1354,12 @@ function distractors(c, field, n) {
   return out;
 }
 function exChoice(item) {
-  const c = item.card; let q, opts, ans, title, say = null;
+  const c = item.card; let q, opts, title, say = null;
   if (c.type === 'ch') { q = c.q; opts = c.o.map((o, i) => ({ o, ok: i === c.a })); title = 'Wybierz odpowiedź'; }
-  else if (c.type === 'c') {
-    const ds = (c.o && c.o.length ? c.o.filter((x) => x !== c.a) : distractors(c, 'a', 3)).slice(0, 3);
-    q = c.c; opts = shuffle([{ o: c.a, ok: true }].concat(ds.map((o) => ({ o, ok: false })))); title = 'Uzupełnij lukę';
-  } else { q = c.it; say = c.it; opts = shuffle([{ o: c.pl, ok: true }].concat(distractors(c, 'pl', 3).map((o) => ({ o, ok: false })))); title = 'Co to znaczy?'; }
-  if (c.type === 'ch') opts = opts; // zachowaj kolejność z pliku
-  app().innerHTML = `${sessionHeader(title)}<div class="ex"><div class="row" style="margin-top:8px">${topicChip(c)}</div>
+  else if (c.type === 'c') { const ds = (c.o && c.o.length ? c.o.filter((x) => x !== c.a) : distractors(c, 'a', 3)).slice(0, 3); q = c.c; opts = shuffle([{ o: c.a, ok: true }].concat(ds.map((o) => ({ o, ok: false })))); title = 'Uzupełnij lukę'; }
+  else if (c.type === 'w' && item.hinted === 'it') { q = c.pl; opts = shuffle([{ o: c.it, ok: true }].concat(distractors(c, 'it', 3).map((o) => ({ o, ok: false })))); title = 'Jak to jest po włosku?'; }
+  else { q = c.it; say = c.it; opts = shuffle([{ o: c.pl, ok: true }].concat(distractors(c, 'pl', 3).map((o) => ({ o, ok: false })))); title = 'Co to znaczy?'; }
+  app().innerHTML = `${sessionHeader(title)}<div class="ex"><div class="row" style="margin-top:8px">${topicChip(c)}${item.hinted ? '<span class="chip gold">💡 z podpowiedzią</span>' : ''}</div>
   <div class="prompt ${q.length > 40 ? 'md' : ''}">${esc(q).replace(/_{2,}/g, '<b>_____</b>')}</div>
   ${c.h ? `<div class="sub">podpowiedź: ${esc(c.h)}</div>` : ''}${c.type === 'c' && c.pl ? `<div class="sub">${esc(c.pl)}</div>` : ''}
   <div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.o)}</button>`).join('')}</div>
@@ -1032,10 +1367,9 @@ function exChoice(item) {
   wireCommon(item); if (say) speak(say);
   $$('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i]; $$('.opt').forEach((x, i) => { x.disabled = true; if (opts[i].ok) x.classList.add('ok'); }); if (!o.ok) b.classList.add('bad');
-    const full = c.type === 'c' ? c.c.replace(/_{2,}/, c.a) : c.type === 'w' ? c.it : null;
-    if (full) speak(full);
-    $('#act').innerHTML = `<button class="btn ${o.ok ? 'green' : 'primary'} block" id="nx">${o.ok ? 'Bene! Dalej →' : 'Dalej →'}</button>`;
-    $('#nx').onclick = () => next(o.ok ? 2 : 0, item);
+    const full = c.type === 'c' ? c.c.replace(/_{2,}/, c.a) : c.type === 'w' ? c.it : null; if (full) speak(full);
+    $('#act').innerHTML = `<button class="btn ${o.ok ? 'green' : 'primary'} block" id="nx">${o.ok ? (item.hinted ? 'Dobrze (z podpowiedzią) →' : 'Bene! Dalej →') : 'Dalej →'}</button>`;
+    $('#nx').onclick = () => next(o.ok ? (item.hinted ? 1 : 2) : 0, item);
   });
 }
 // --- listen: hear Italian, pick Polish ---
@@ -1051,8 +1385,27 @@ function exListen(item) {
   $$('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i]; $$('.opt').forEach((x, i) => { x.disabled = true; if (opts[i].ok) x.classList.add('ok'); }); if (!o.ok) b.classList.add('bad');
     $('#itx').innerHTML = `<div class="prompt md">${esc(c.it)}</div>`;
-    $('#act').innerHTML = `<button class="btn ${o.ok ? 'green' : 'primary'} block" id="nx">Dalej →</button>`; $('#nx').onclick = () => next(o.ok ? 2 : 0, item);
+    $('#act').innerHTML = `<button class="btn ${o.ok ? 'green' : 'primary'} block" id="nx">Dalej →</button>`; $('#nx').onclick = () => next(o.ok ? (item.hinted ? 1 : 2) : 0, item);
   });
+}
+// --- listen & type Polish ---
+function exListenType(item) {
+  const c = item.card;
+  app().innerHTML = `${sessionHeader('Posłuchaj i przetłumacz')}<div class="ex"><div class="row" style="margin-top:8px">${topicChip(c)}</div>
+  <div class="center" style="margin:22px 0"><button class="mic" style="width:84px;height:84px;font-size:34px" data-say="${esc(c.it)}">🔊</button>
+  <div><button class="linkbtn" data-say="${esc(c.it)}" data-slow="1">🐢 wolniej</button></div></div>
+  ${category(c)}<div class="answer"><input type="text" id="ans" autocomplete="off" autocorrect="off" spellcheck="false" lang="pl" placeholder="co to znaczy po polsku?"></div>${hintBtn()}
+  <div id="itx"></div>${tools(c)}<div class="footer-actions" id="act"><button class="btn primary block" id="chk">Sprawdź</button><button class="linkbtn" id="show">Nie wiem – pokaż</button></div></div>`;
+  wireCommon(item); speak(c.it); wireHint(item, 'pl');
+  const chk = () => {
+    const inp = $('#ans'); if (inp.disabled) return; inp.disabled = true;
+    const r = evalPl(inp.value, c.pl), g = r.level === 'ok' ? 2 : r.level === 'mid' ? 1 : 0;
+    $('#itx').innerHTML = `<div class="prompt md">${esc(c.it)}</div>`;
+    $('#act').innerHTML = `<div class="fb ${r.level}"><b class="t">${g === 2 ? 'Esatto! 🎉' : g ? 'Prawie! 👌' : 'Jeszcze nie 🙂'}</b><div>Poprawnie: <b>${esc(c.pl)}</b></div></div>
+      <button class="btn ${g ? 'green' : 'primary'} block" id="nx">Dalej →</button>${g < 2 && inp.value.trim() ? '<button class="linkbtn" id="ovr">Miałem rację – zalicz</button>' : ''}`;
+    $('#nx').onclick = () => next(g, item); $('#ovr') && ($('#ovr').onclick = () => next(2, item));
+  };
+  $('#chk').onclick = chk; $('#ans').onkeydown = (e) => { if (e.key === 'Enter') chk(); }; $('#show').onclick = () => { $('#ans').value = ''; chk(); };
 }
 // --- answer box (typing + mic / dictation) ---
 function answerBox(placeholder) {
@@ -1095,26 +1448,29 @@ function feedback(r, target, speech) {
   ${r.note ? `<div class="small" style="margin-top:4px">💡 ${esc(r.note)}</div>` : ''}</div>`;
 }
 function finishAnswer(item, r, target, speech, sayText) {
-  const g = r.level === 'ok' ? 2 : r.level === 'mid' ? 1 : 0;
+  let g = r.level === 'ok' ? 2 : r.level === 'mid' ? 1 : 0;
   if (speech) recordSpeech(r.score);
   $('#act').innerHTML = feedback(r, target, speech) + `<button class="btn ${g ? 'green' : 'primary'} block" id="nx">Dalej →</button>
-  ${g === 0 && r.heard ? '<button class="linkbtn" id="ovr">Miałem rację (literówka / inna forma) – zalicz</button>' : ''}`;
-  $('#hint') && ($('#hint').style.display = 'none');
-  speak(sayText || target);
+  ${g === 0 && r.heard ? '<button class="linkbtn" id="ovr">Miałem rację (literówka / inna forma) – zalicz</button>' : ''}
+  ${g === 0 && S.topics[item.card?.t]?.notes ? '<button class="linkbtn" id="rule2">📖 Przypomnij zasadę</button>' : ''}`;
+  $('#hint') && ($('#hint').style.display = 'none'); $('#hint4') && ($('#hint4').style.display = 'none');
+  if (sayText !== null) speak(sayText || target);
   $('#nx').onclick = () => next(g, item);
   $('#ovr') && ($('#ovr').onclick = () => next(1, item));
+  $('#rule2') && ($('#rule2').onclick = () => showRule(item.card.t));
 }
-// --- type PL→IT ---
+// --- type (PL→IT, luka, quiz) ---
 function exType(item) {
   const c = item.card; let prompt, targets, title, say;
-  if (c.type === 'c') { prompt = c.c; targets = [c.a]; title = 'Wpisz brakujące słowo'; say = c.c.replace(/_{2,}/, c.a); }
+  if (c.type === 'c') { prompt = c.c; targets = [c.a]; title = 'Wpisz brakujące słowo'; say = c.c.replace(/_{2,}/, c.a).replace(/^.*→\s*/, ''); }
+  else if (c.type === 'ch') { prompt = c.q; targets = [c.o[c.a]]; title = 'Wpisz odpowiedź'; say = /[ąćęłńóśźż]|prawda|fałsz/i.test(c.o[c.a]) ? null : c.o[c.a]; }
   else { prompt = c.pl; targets = [c.it]; title = 'Jak to jest po włosku?'; say = c.it; }
   app().innerHTML = `${sessionHeader(title)}<div class="ex"><div class="row" style="margin-top:8px">${topicChip(c)}</div>
   <div class="prompt ${prompt.length > 40 ? 'md' : ''}">${esc(prompt).replace(/_{2,}/g, '<b>_____</b>')}</div>
-  ${c.h ? `<div class="sub">podpowiedź: ${esc(c.h)}</div>` : ''}${c.type === 'c' && c.pl ? `<div class="sub">${esc(c.pl)}</div>` : ''}
-  ${answerBox('po włosku…')}${tools(c)}</div>`;
-  wireCommon(item);
-  wireAnswer((alts, spoken) => { const r = bestOf(alts, targets, spoken); finishAnswer(item, r, r.full || targets[0], spoken, say); });
+  ${category(c)}${c.type === 'c' && c.pl ? `<div class="sub">${esc(c.pl)}</div>` : ''}
+  ${answerBox(c.type === 'ch' ? 'wpisz odpowiedź…' : 'po włosku…')}${hintBtn()}${tools(c)}</div>`;
+  wireCommon(item); wireHint(item);
+  wireAnswer((alts, spoken) => { const r = bestOf(alts, targets, spoken || c.type === 'ch'); finishAnswer(item, r, r.full || targets[0], spoken, say); });
 }
 // --- speak word PL→IT out loud ---
 function exSpeak(item) {
@@ -1123,7 +1479,7 @@ function exSpeak(item) {
   <div class="prompt">${esc(c.pl)}</div><div class="sub">Powiedz na głos, potem sprawdź wymowę.</div>
   ${answerBox('powiedz albo wpisz…')}${tools(c)}</div>`;
   wireCommon(item);
-  wireAnswer((alts, spoken) => { const r = bestOf(alts, [c.it], true); finishAnswer(item, r, c.it, true); });
+  wireAnswer((alts) => { const r = bestOf(alts, [c.it], true); finishAnswer(item, r, c.it, true); });
 }
 // --- speak full cloze sentence ---
 function exSpeakCloze(item) {
@@ -1133,7 +1489,7 @@ function exSpeakCloze(item) {
   <div class="sub">Przeczytaj na głos całe zdanie z uzupełnioną luką.</div>
   ${answerBox('całe zdanie…')}${tools(c)}</div>`;
   wireCommon(item);
-  wireAnswer((alts, spoken) => {
+  wireAnswer((alts) => {
     const r = bestOf(alts, [full], true);
     const hasAns = alts.some((a) => (' ' + norm(a) + ' ').includes(' ' + norm(c.a) + ' '));
     if (!hasAns && r.level === 'ok') r.level = 'mid';
@@ -1183,13 +1539,12 @@ function clockSVG(h, m) {
   return `<svg class="clock" width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="${R}" fill="var(--card)" stroke="var(--line)" stroke-width="5"/>${ticks}
   ${hand(b, 38, 6, 'var(--ink)')}${hand(a, 56, 4, 'var(--accent)')}<circle cx="80" cy="80" r="5" fill="var(--ink)"/></svg>`;
 }
-function randTime() {
-  const h = Math.floor(Math.random() * 24); const ms = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
-  return { h, m: Math.random() < 0.85 ? pick(ms) : Math.floor(Math.random() * 60) };
-}
-function genDone(kind, ok, item) { const sk = S.skills[kind]; sk.n++; if (ok) sk.ok++; const ds = dayStat(); ds.n++; if (ok) ds.ok++; Q.n++; if (ok) Q.ok++;
+function randTime() { const h = Math.floor(Math.random() * 24); const ms = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]; return { h, m: Math.random() < 0.85 ? pick(ms) : Math.floor(Math.random() * 60) }; }
+function genDone(kind, ok) {
+  const sk = S.skills[kind]; sk.n++; if (ok) sk.ok++; const ds = dayStat(); ds.n++; if (ok) ds.ok++; Q.n++; if (ok) Q.ok++;
   if (kind === 'num') { sk.hist = (sk.hist || []).concat(ok ? 1 : 0).slice(-8); const okr = sk.hist.reduce((a, b) => a + b, 0); if (sk.hist.length >= 6 && okr >= 6) { sk.lvl = Math.min(4, (sk.lvl || 1) + 1); sk.hist = []; } else if (sk.hist.length >= 6 && okr <= 2) { sk.lvl = Math.max(1, (sk.lvl || 1) - 1); sk.hist = []; } }
-  save(); }
+  save();
+}
 function exTime(item) {
   if (!item.t) { item.t = randTime(); item.v = Math.random() < 0.65 ? 'say' : 'pick'; }
   const { h, m } = item.t, forms = timeForms(h, m), main = forms[0], dig = `${h}:${pad2(m)}`;
@@ -1225,8 +1580,7 @@ function exTime(item) {
 }
 // --- generator: numbers ---
 function randNum() {
-  const lvl = S.skills.num.lvl || 1;
-  const r = Math.random();
+  const lvl = S.skills.num.lvl || 1, r = Math.random();
   if (lvl === 1) return Math.floor(Math.random() * 21);
   if (lvl === 2) return r < 0.3 ? Math.floor(Math.random() * 21) : 21 + Math.floor(Math.random() * 80);
   if (lvl === 3) return r < 0.5 ? 21 + Math.floor(Math.random() * 80) : 100 + Math.floor(Math.random() * 900);
@@ -1254,54 +1608,46 @@ function exNum(item) {
   wireAnswer((alts, spoken) => {
     const r = bestOf(alts, [word], spoken); const ok = r.level !== 'bad';
     if (spoken) recordSpeech(r.score);
-    finishAnswerGen(r, word, spoken, () => genDone('num', ok));
+    $('#act').innerHTML = feedback(r, word, spoken) + `<button class="btn block ${ok ? 'green' : 'primary'}" id="nx">Dalej →</button>`;
+    $('#hint').style.display = 'none'; speak(word); genDone('num', ok); $('#nx').onclick = () => { Q.i++; render(); };
   });
-}
-function finishAnswerGen(r, target, spoken, done) {
-  const ok = r.level !== 'bad';
-  $('#act').innerHTML = feedback(r, target, spoken) + `<button class="btn block ${ok ? 'green' : 'primary'}" id="nx">Dalej →</button>`;
-  $('#hint').style.display = 'none'; speak(target); done(); $('#nx').onclick = () => { Q.i++; render(); };
 }
 // --- summary ---
 function viewSummary() {
   inSession = false; save(true);
   const ds = dayStat(), mins = Math.floor(ds.sec / 60), goal = S.settings.goal, acc = Q.n ? Math.round(Q.ok / Q.n * 100) : 0;
-  const reached = mins >= goal; const c = counts();
+  const reached = mins >= goal; const c = counts(); const sel = Q.opts.topics;
   app().innerHTML = `<div class="center" style="padding-top:20px"><div style="font-size:56px">${reached ? '🏆' : '💪'}</div>
   <h1>${reached ? 'Cel na dziś osiągnięty!' : Q.quit ? 'Przerwa' : 'Seria ukończona!'}</h1>
   <p class="muted">${reached ? 'Ottimo lavoro! Do zobaczenia jutro.' : `Dziś: ${mins} z ${goal} minut.`}</p></div>
   <div class="stats3" style="margin-top:18px"><div class="stat"><b>${Q.n}</b><span>ćwiczeń</span></div><div class="stat"><b>${acc}%</b><span>poprawnie</span></div>
   <div class="stat"><b>${ds.spn ? Math.round(ds.sp / ds.spn) + '%' : '–'}</b><span>wymowa dziś</span></div></div>
   <div class="footer-actions" style="margin-top:22px">
-  ${!reached && !Q.quit ? `<button class="btn primary block" id="more">${c.due + c.newToday > 0 ? 'Następna seria' : 'Runda powtórkowa (misz-masz)'} ▶</button>` : ''}
-  ${reached ? '<button class="btn ghost block" id="more2">Ćwicz dalej (bonus)</button>' : ''}
-  ${!Q.quit && c.due + c.newToday === 0 && c.nw > 0 ? '<button class="btn ghost block" id="morenew">➕ 10 nowych kart</button>' : ''}
+  ${sel ? '<button class="btn primary block" id="again">Jeszcze raz te tematy ▶</button>' : ''}
+  ${!sel && !reached && !Q.quit ? `<button class="btn primary block" id="more">${c.due + c.newToday > 0 ? 'Następna seria' : 'Runda powtórkowa (misz-masz)'} ▶</button>` : ''}
+  ${!sel && reached ? '<button class="btn ghost block" id="more">Ćwicz dalej (bonus)</button>' : ''}
+  ${!sel && !Q.quit && c.due + c.newToday === 0 && c.nw > 0 ? '<button class="btn ghost block" id="morenew">➕ 10 nowych kart</button>' : ''}
   <button class="btn ${reached ? 'green' : 'ghost'} block" id="home">Wróć do startu</button></div>`;
   $('#home').onclick = () => { Q = null; go('home'); };
-  const more = () => { const q = buildQueue({}); Q = { queue: q.length ? q : practiceQueue(), i: 0, opts: {}, n: 0, ok: 0, extra: !q.length }; tab = 'session'; inSession = true; render(); };
-  $('#more') && ($('#more').onclick = more); $('#more2') && ($('#more2').onclick = more);
-  $('#morenew') && ($('#morenew').onclick = () => { const q = buildQueue({ extraNew: 10 }); Q = { queue: q, i: 0, opts: {}, n: 0, ok: 0 }; tab = 'session'; inSession = true; render(); });
+  const restart = (q, opts, extra) => { Q = { queue: q, i: 0, opts, n: 0, ok: 0, extra }; tab = 'session'; inSession = true; render(); };
+  $('#more') && ($('#more').onclick = () => { const q = buildQueue({}); restart(q.length ? q : practiceQueue(), {}, !q.length); });
+  $('#morenew') && ($('#morenew').onclick = () => restart(buildQueue({ extraNew: 10 }), {}));
+  $('#again') && ($('#again').onclick = () => { const q = buildQueue({ topics: sel }); restart(q.length ? q : practiceQueue(sel), { topics: sel }, !q.length); });
 }
 
 // ---------- LIBRARY ----------
-function topicStats(tid) {
-  const cs = allCards().filter((c) => c.t === tid); const st = { new: 0, learning: 0, mature: 0, mastered: 0, total: cs.length, seen: 0, ok: 0 };
-  cs.forEach((c) => { st[cardStatus(c)]++; st.seen += c.s.seen; st.ok += c.s.ok; }); return st;
-}
-function progBar(st) {
-  const t = st.total || 1; const seg = (v, col) => v ? `<i style="width:${v / t * 100}%;background:${col}"></i>` : '';
-  return `<div class="prog">${seg(st.mastered, 'var(--blue)')}${seg(st.mature, 'var(--green)')}${seg(st.learning, 'var(--gold)')}</div>`;
-}
 let libQuery = '';
 function viewLibrary() {
   const topics = S.order.slice().reverse().map((id) => S.topics[id]).filter(Boolean);
-  app().innerHTML = `<h1>Biblioteka</h1><p class="muted small">Tematy z lekcji. Stuknij, żeby zobaczyć ściągę, karty i zdjęcia.</p>
+  app().innerHTML = `<div class="row between"><h1>Biblioteka</h1><button class="btn sm primary" id="addb">➕ Dodaj</button></div>
+  <p class="muted small">Tematy z lekcji. Stuknij, żeby zobaczyć ściągę, karty i zdjęcia.</p>
   <input type="text" id="q" placeholder="🔍 Szukaj słowa (po włosku lub polsku)" value="${esc(libQuery)}" style="margin-top:10px">
   <div id="res"></div>
   <div class="card" id="tl">${topics.map((t) => { const st = topicStats(t.id); return `<div class="topic" data-id="${t.id}"><div class="em">${esc(t.emoji)}</div>
   <div class="grow"><div class="row between"><b>${esc(t.name)}</b>${t.mastered ? '<span class="chip blue">opanowany</span>' : `<span class="small muted">${st.total}</span>`}</div>
-  <div class="tiny muted">${esc(t.lesson || '')}</div>${progBar(st)}</div></div>`; }).join('')}</div>
+  <div class="tiny muted">${KINDS[t.kind || 'vocab']} · ${esc(t.lesson || '')}</div>${progBar(st)}</div></div>`; }).join('')}</div>
   <div class="row small muted wrap" style="gap:12px"><span><span style="color:var(--gold)">■</span> w nauce</span><span><span style="color:var(--green)">■</span> utrwalone</span><span><span style="color:var(--blue)">■</span> opanowane</span></div>`;
+  $('#addb').onclick = () => go('add');
   $$('.topic').forEach((el) => el.onclick = () => { curTopic = el.dataset.id; go('topic'); });
   const doSearch = () => {
     libQuery = $('#q').value; const q = norm(libQuery);
@@ -1315,7 +1661,7 @@ function viewLibrary() {
 }
 const typeLabel = { w: 'słowo', c: 'luka', ch: 'quiz', qa: 'rozmowa', say: 'wymowa' };
 function cardText(c) {
-  if (c.type === 'w') return [c.it, c.pl]; if (c.type === 'say') return [c.it, c.pl];
+  if (c.type === 'w' || c.type === 'say') return [c.it, c.pl];
   if (c.type === 'c') return [c.c.replace(/_{2,}/, '[' + c.a + ']'), c.pl]; if (c.type === 'ch') return [c.q, c.o[c.a]];
   if (c.type === 'qa') return [c.q, 'wzór: ' + c.m]; return ['', ''];
 }
@@ -1325,16 +1671,13 @@ function cardRow(c) {
   return `<div class="list-item" data-card="${esc(c.id)}"><div class="grow"><div><b>${esc(a)}</b></div><div class="small muted">${esc(b || '')} · ${typeLabel[c.type]}</div></div>${chip}</div>`;
 }
 function wireCardRows() { $$('[data-card]').forEach((el) => el.onclick = () => editCard(S.cards[el.dataset.card])); }
-function modal(html, onMount) {
-  const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="sheet">${html}</div>`;
-  m.onclick = (e) => { if (e.target === m) m.remove(); }; document.body.appendChild(m); onMount && onMount(m); return m;
-}
+function modal(html, onMount) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="sheet">${html}</div>`; m.onclick = (e) => { if (e.target === m) m.remove(); }; document.body.appendChild(m); onMount && onMount(m); return m; }
 function editCard(c) {
   const fields = { w: [['it', 'Po włosku'], ['pl', 'Po polsku']], say: [['it', 'Zdanie po włosku'], ['pl', 'Tłumaczenie']],
     c: [['c', 'Zdanie z luką ___'], ['a', 'Odpowiedź'], ['pl', 'Tłumaczenie'], ['h', 'Podpowiedź']], ch: [['q', 'Pytanie']],
     qa: [['q', 'Pytanie po włosku'], ['pl', 'Tłumaczenie'], ['m', 'Wzorcowa odpowiedź (Twoja wersja)']] }[c.type];
   const s = c.s;
-  const m = modal(`<div class="row between"><h3>Edytuj kartę</h3><button class="icon-btn" id="x">✕</button></div>
+  modal(`<div class="row between"><h3>Edytuj kartę</h3><button class="icon-btn" id="x">✕</button></div>
   ${fields.map(([k, l]) => `<label class="lbl">${l}</label><input type="text" data-f="${k}" value="${esc(c[k] || '')}">`).join('')}
   <div class="card small"><div class="kv"><span>Status</span><b>${cardStatus(c)}</b></div><div class="kv"><span>Następna powtórka</span><b>${isNew(c) ? '—' : s.due <= today() ? 'dziś' : 'za ' + (s.due - today()) + ' dni'}</b></div>
   <div class="kv"><span>Poprawnie</span><b>${s.ok}/${s.seen}</b></div></div>
@@ -1347,29 +1690,30 @@ function editCard(c) {
   });
 }
 let curTopic = null;
-async function viewTopic() {
+function viewTopic() {
   const t = S.topics[curTopic]; if (!t) return go('library');
   const cs = allCards().filter((c) => c.t === t.id), st = topicStats(t.id);
   app().innerHTML = `<button class="linkbtn" id="back">‹ Biblioteka</button>
-  <div class="row between"><h1>${esc(t.emoji)} ${esc(t.name)}</h1></div><div class="muted small">${esc(t.lesson || '')}</div>
+  <h1>${esc(t.emoji)} ${esc(t.name)}</h1><div class="muted small">${KINDS[t.kind || 'vocab']} · ${esc(t.lesson || '')}</div>
   ${progBar(st)}
   <div class="row" style="margin-top:12px"><button class="btn primary grow" id="pr">Ćwicz ten temat ▶</button></div>
   <div class="row between card"><div><b>Temat opanowany</b><div class="small muted">Wyłącz cały temat z codziennych powtórek</div></div><label class="toggle"><input type="checkbox" id="tm" ${t.mastered ? 'checked' : ''}><span></span></label></div>
-  ${t.notes ? `<div class="card notes"><div class="row between"><h3>📝 Ściąga</h3></div>${md(t.notes)}</div>` : ''}
+  ${t.notes ? `<div class="card notes"><h3>📖 Zasady / ściąga</h3>${md(t.notes)}</div>` : ''}
   <div class="card"><div class="row between"><h3>📷 Materiały z lekcji</h3><label class="btn sm">+ Dodaj<input type="file" id="fu" accept="image/*,application/pdf" multiple hidden></label></div>
   <div class="thumbs" id="th" style="margin-top:10px"><div class="small muted">Ładowanie…</div></div></div>
   <div class="card"><div class="row between"><h3>Karty (${cs.length})</h3><button class="btn sm" id="addc">+ Dodaj</button></div>${cs.map(cardRow).join('')}</div>
-  <div class="row" style="gap:8px"><button class="btn ghost grow sm" id="ren">Zmień nazwę</button><button class="btn ghost grow sm" id="dl" style="color:var(--red)">Usuń temat</button></div>`;
+  <div class="row" style="gap:8px"><button class="btn ghost grow sm" id="ren">Edytuj temat</button><button class="btn ghost grow sm" id="dl" style="color:var(--red)">Usuń temat</button></div>`;
   $('#back').onclick = () => go('library');
-  $('#pr').onclick = () => startSession({ topic: t.id });
+  $('#pr').onclick = () => startSession({ topics: [t.id] });
   $('#tm').onchange = (e) => { t.mastered = e.target.checked; save(); toast(t.mastered ? 'Temat nie będzie się pojawiał' : 'Temat wraca do powtórek'); };
-  $('#addc').onclick = () => { curAddTopic = t.id; go('add'); };
-  $('#ren').onclick = () => modal(`<h3>Nazwa tematu</h3><label class="lbl">Emoji</label><input type="text" id="em" value="${esc(t.emoji)}"><label class="lbl">Nazwa</label><input type="text" id="nm" value="${esc(t.name)}">
-    <label class="lbl">Ściąga (opcjonalnie)</label><textarea id="nt">${esc(t.notes || '')}</textarea><div class="footer-actions"><button class="btn primary block" id="ok">Zapisz</button></div>`, (m) => {
-    $('#ok', m).onclick = () => { t.emoji = $('#em', m).value || '📘'; t.name = $('#nm', m).value || t.name; t.notes = $('#nt', m).value; save(); m.remove(); render(); };
+  $('#addc').onclick = () => { curAddTopic = t.id; addTab = 'quick'; go('add'); };
+  $('#ren').onclick = () => modal(`<h3>Edytuj temat</h3><label class="lbl">Emoji</label><input type="text" id="em" value="${esc(t.emoji)}"><label class="lbl">Nazwa</label><input type="text" id="nm" value="${esc(t.name)}">
+    <label class="lbl">Kategoria</label><select id="kd">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}" ${t.kind === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <label class="lbl">Zasady / ściąga (opcjonalnie). „## ” = nagłówek, „- ” = punkt, **tekst** = pogrubienie</label><textarea id="nt">${esc(t.notes || '')}</textarea><div class="footer-actions"><button class="btn primary block" id="ok">Zapisz</button></div>`, (m) => {
+    $('#ok', m).onclick = () => { t.emoji = $('#em', m).value || '📘'; t.name = $('#nm', m).value || t.name; t.kind = $('#kd', m).value; t.notes = $('#nt', m).value; save(); m.remove(); render(); };
   });
   let armed = false; $('#dl').onclick = (e) => { if (!armed) { armed = true; e.target.textContent = 'Na pewno? Stuknij ponownie'; return; }
-    cs.forEach((c) => delete S.cards[c.id]); delete S.topics[t.id]; S.order = S.order.filter((x) => x !== t.id); save(); go('library'); };
+    cs.forEach((c) => delete S.cards[c.id]); delete S.topics[t.id]; S.order = S.order.filter((x) => x !== t.id); S.focus = S.focus.filter((x) => x !== t.id); save(); go('library'); };
   wireCardRows();
   $('#fu').onchange = async (e) => { const n = await addFiles(t.id, [...e.target.files]); toast(`Dodano ${n} plik(ów)`); renderThumbs(t.id); };
   renderThumbs(t.id);
@@ -1383,9 +1727,7 @@ async function renderThumbs(tid) {
     const f = files.find((y) => y.id === x.dataset.f); const url = URL.createObjectURL(f.blob);
     modal(`<div class="row between"><b class="small">${esc(f.name || '')}</b><button class="icon-btn" id="x">✕</button></div>
     ${f.type.startsWith('image/') ? `<img src="${url}" style="margin-top:10px">` : `<p><a class="btn block" href="${url}" target="_blank" rel="noopener">Otwórz PDF</a></p>`}
-    <button class="linkbtn" id="rm" style="color:var(--red)">Usuń plik</button>`, (m) => {
-      $('#x', m).onclick = () => m.remove(); $('#rm', m).onclick = async () => { await idb.del(f.id); m.remove(); renderThumbs(tid); };
-    });
+    <button class="linkbtn" id="rm" style="color:var(--red)">Usuń plik</button>`, (m) => { $('#x', m).onclick = () => m.remove(); $('#rm', m).onclick = async () => { await idb.del(f.id); m.remove(); renderThumbs(tid); }; });
   });
 }
 function md(s) {
@@ -1408,10 +1750,11 @@ Zwróć WYŁĄCZNIE kod JSON (bez komentarzy), w tym formacie:
   "version": 1,
   "topics": [{
     "id": "krotki-identyfikator",
+    "kind": "vocab albo grammar albo speak",
     "name": "Nazwa tematu po polsku",
     "emoji": "📘",
     "lesson": "Lekcja z DD.MM",
-    "notes": "## Ściąga\\n- **reguła** – krótkie wyjaśnienie po polsku",
+    "notes": "## Zasada\\n- **reguła** – wyjaśnienie PO POLSKU, z przykładami",
     "cards": [
       {"type":"w","it":"la parola","pl":"słowo"},
       {"type":"c","c":"Io ___ italiano.","a":"sono","pl":"Jestem Włochem.","h":"essere"},
@@ -1421,18 +1764,20 @@ Zwróć WYŁĄCZNIE kod JSON (bez komentarzy), w tym formacie:
     ]
   }]
 }
-Zasady: rzeczowniki z rodzajnikiem, wszystkie słówka i zwroty z materiału, ćwiczenia z luk z poprawnymi odpowiedziami, 5–10 pytań do mówienia (qa) związanych z tematem i 5 zdań do powtarzania (say). Tłumaczenia po polsku.`;
+Zasady: słówka i gramatykę rozdziel na osobne tematy (kind "vocab" i "grammar"). Rzeczowniki z rodzajnikiem. Dla gramatyki napisz w "notes" pełne wyjaśnienie zasad po polsku. Ćwiczenia z luk z poprawnymi odpowiedziami, 5–10 pytań do mówienia (qa) i 5 zdań do powtarzania (say). Tłumaczenia po polsku.`;
 function viewAdd() {
   const topics = S.order.map((id) => S.topics[id]).filter(Boolean);
-  app().innerHTML = `<h1>Dodaj materiał</h1><p class="muted small">Po każdej lekcji dodaj nowe słówka, zdania i zdjęcia.</p>
+  app().innerHTML = `<button class="linkbtn" id="back">‹ Biblioteka</button><h1>Dodaj materiał</h1><p class="muted small">Po każdej lekcji dodaj nowe słówka, zdania i zdjęcia.</p>
   <div class="seg" style="margin-top:12px"><button data-a="quick" class="${addTab === 'quick' ? 'on' : ''}">✍️ Wpisz</button><button data-a="claude" class="${addTab === 'claude' ? 'on' : ''}">📄 PDF / zdjęcie</button><button data-a="file" class="${addTab === 'file' ? 'on' : ''}">📦 Import</button></div>
   <div id="pane"></div>`;
+  $('#back').onclick = () => go('library');
   $$('[data-a]').forEach((b) => b.onclick = () => { addTab = b.dataset.a; render(); });
   const pane = $('#pane');
   if (addTab === 'quick') {
     pane.innerHTML = `<div class="card"><label class="lbl" style="margin-top:0">Do tematu</label>
     <select id="tsel"><option value="__new">➕ Nowa lekcja / temat…</option>${topics.slice().reverse().map((t) => `<option value="${t.id}" ${curAddTopic === t.id ? 'selected' : ''}>${esc(t.emoji + ' ' + t.name)}</option>`).join('')}</select>
-    <div id="newt"><label class="lbl">Nazwa nowej lekcji</label><input type="text" id="tname" placeholder="np. Lekcja ${fmtDay(today())} – w restauracji"></div>
+    <div id="newt"><label class="lbl">Nazwa nowej lekcji</label><input type="text" id="tname" placeholder="np. Lekcja ${fmtDay(today())} – w restauracji">
+    <label class="lbl">Kategoria</label><select id="tkind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
     <label class="lbl">Treść – jedna linia = jedna karta</label>
     <textarea id="txt" placeholder="il caffè = kawa&#10;Io ___ italiano. = sono&#10;? Che cosa mangi? = Mangio la pizza.&#10;! Vorrei un caffè, per favore. = Poproszę kawę."></textarea>
     <details class="small muted" style="margin-top:8px"><summary>Jak wpisywać?</summary>
@@ -1451,7 +1796,7 @@ function viewAdd() {
       let tid = $('#tsel').value;
       if (tid === '__new') {
         tid = 'lekcja-' + dayKey() + '-' + uid();
-        S.topics[tid] = { id: tid, name: $('#tname').value.trim() || 'Lekcja ' + fmtDay(today()), emoji: '📘', notes: '', lesson: 'Lekcja z ' + fmtDay(today()), mastered: false, created: today(), src: 'own' };
+        S.topics[tid] = { id: tid, name: $('#tname').value.trim() || 'Lekcja ' + fmtDay(today()), emoji: '📘', notes: '', lesson: 'Lekcja z ' + fmtDay(today()), mastered: false, created: today(), src: 'own', kind: $('#tkind').value };
         S.order.push(tid);
       }
       cards.forEach((c) => { const id = tid + ':' + uid(); S.cards[id] = Object.assign({ id, t: tid, done: false, s: { due: 0, iv: 0, ef: 2.5, r: 0, l: 0, seen: 0, ok: 0, last: null } }, c); });
@@ -1463,8 +1808,7 @@ function viewAdd() {
     <p class="small">Aplikacja działa offline i nie ma w sobie AI, więc materiał zamienia na ćwiczenia Claude:</p>
     <p class="small">1. Otwórz czat z Claude i dołącz PDF albo zdjęcie z lekcji.<br>2. Wklej poniższe polecenie (przycisk „Kopiuj”).<br>3. Skopiuj odpowiedź (JSON) i wklej ją w zakładce <b>📦 Import</b>.</p>
     <pre class="code" id="pr">${esc(CLAUDE_PROMPT)}</pre>
-    <button class="btn primary block" id="cp" style="margin-top:10px">📋 Kopiuj polecenie</button>
-    <p class="small muted" style="margin-top:10px">Samo zdjęcie notatek możesz też po prostu zachować w temacie (zakładka ✍️ Wpisz → „Zdjęcia / PDF”).</p></div>`;
+    <button class="btn primary block" id="cp" style="margin-top:10px">📋 Kopiuj polecenie</button></div>`;
     $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(CLAUDE_PROMPT); toast('Skopiowano ✓'); } catch (e) { const r = document.createRange(); r.selectNodeContents($('#pr')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Zaznaczono – skopiuj ręcznie'); } };
   } else {
     pane.innerHTML = `<div class="card"><h3>Wklej pakiet od Claude</h3><p class="small muted">JSON z ćwiczeniami. Możesz też wybrać plik .json.</p>
@@ -1500,12 +1844,13 @@ function viewStats() {
   const max = Math.max(goal, ...days.map((x) => x.d.sec / 60));
   const wk = Array.from({ length: 7 }, (_, i) => t - ((new Date(t * 864e5).getUTCDay() + 6) % 7) + i).filter((n) => n <= t);
   const wkGoal = wk.filter((n) => peekDay(n).sec >= goal * 60).length;
-  const totals = Object.values(S.days).reduce((a, d) => ({ sec: a.sec + d.sec, n: a.n + d.n, ok: a.ok + d.ok, sp: a.sp + d.sp, spn: a.spn + d.spn }), { sec: 0, n: 0, ok: 0, sp: 0, spn: 0 });
+  const totals = Object.values(S.days).reduce((a, d) => ({ sec: a.sec + d.sec, n: a.n + d.n, ok: a.ok + d.ok }), { sec: 0, n: 0, ok: 0 });
   const st = { new: 0, learning: 0, mature: 0, mastered: 0 }; allCards().forEach((c) => st[cardStatus(c)]++);
   const sp7 = days.slice(-7).reduce((a, x) => ({ s: a.s + x.d.sp, n: a.n + x.d.spn }), { s: 0, n: 0 });
   const tomorrow = allCards().filter((c) => active(c) && !isNew(c) && c.s.due <= t + 1).length;
   const tps = S.order.map((id) => S.topics[id]).filter((x) => x && !x.mastered).map((tp) => { const s = topicStats(tp.id); return { tp, s, acc: s.seen ? s.ok / s.seen : null }; });
   const weak = tps.filter((x) => x.acc !== null && x.s.seen >= 4).sort((a, b) => a.acc - b.acc).slice(0, 3);
+  const kindAcc = (k) => { const r = tps.filter((x) => (x.tp.kind || 'vocab') === k).reduce((a, x) => ({ s: a.s + x.s.seen, o: a.o + x.s.ok }), { s: 0, o: 0 }); return r.s ? Math.round(r.o / r.s * 100) + '%' : '–'; };
   const wkk = weekKey(), J = S.journal[wkk] || {};
   app().innerHTML = `<h1>Postępy</h1>
   <div class="stats3" style="margin-top:12px"><div class="stat"><b>🔥 ${streak()}</b><span>dni z celem</span></div>
@@ -1513,10 +1858,10 @@ function viewStats() {
   <div class="card"><div class="row between"><h3>Ostatnie 14 dni</h3><span class="small muted">minuty</span></div>
   <div class="bars">${days.map((x) => { const m = x.d.sec / 60; return `<div class="b"><i class="${m >= goal ? 'goal' : ''}" style="height:${m / max * 100}%"></i><span>${new Date(x.n * 864e5).getUTCDate()}</span></div>`; }).join('')}</div>
   <div class="tiny muted" style="margin-top:6px"><span style="color:var(--green)">■</span> cel ${goal} min osiągnięty</div></div>
-  <div class="card"><h3>Słownictwo i ćwiczenia</h3>
+  <div class="card"><h3>Słownictwo i gramatyka</h3>
   <div class="kv"><span>Opanowane (wyłączone)</span><b>${st.mastered}</b></div><div class="kv"><span>Utrwalone (21+ dni)</span><b>${st.mature}</b></div>
   <div class="kv"><span>W nauce</span><b>${st.learning}</b></div><div class="kv"><span>Jeszcze nowe</span><b>${st.new}</b></div>
-  <div class="kv"><span>Skuteczność ogółem</span><b>${totals.n ? Math.round(totals.ok / totals.n * 100) + '%' : '–'}</b></div>
+  <div class="kv"><span>Skuteczność: słownictwo / gramatyka</span><b>${kindAcc('vocab')} / ${kindAcc('grammar')}</b></div>
   <div class="kv"><span>Wymowa (7 dni)</span><b>${sp7.n ? Math.round(sp7.s / sp7.n) + '%' : '–'}</b></div>
   <div class="kv"><span>Godziny / liczby</span><b>${S.skills.time.n ? Math.round(S.skills.time.ok / S.skills.time.n * 100) + '%' : '–'} / ${S.skills.num.n ? Math.round(S.skills.num.ok / S.skills.num.n * 100) + '%' : '–'}</b></div>
   <div class="kv"><span>Do powtórki jutro</span><b>${tomorrow}</b></div></div>
@@ -1526,7 +1871,7 @@ function viewStats() {
   <label class="lbl">Co było trudne?</label><textarea data-j="hard" style="min-height:60px">${esc(J.hard || '')}</textarea>
   <label class="lbl">Mój jeden krok na przyszły tydzień</label><textarea data-j="next" style="min-height:60px">${esc(J.next || '')}</textarea>
   ${Object.keys(S.journal).filter((k) => k !== wkk).length ? `<details class="small" style="margin-top:10px"><summary>Poprzednie tygodnie</summary>${Object.entries(S.journal).filter(([k]) => k !== wkk).sort().reverse().map(([k, v]) => `<div class="card"><b>Tydzień od ${k}</b><p>✅ ${esc(v.good || '–')}</p><p>⚠️ ${esc(v.hard || '–')}</p><p>➡️ ${esc(v.next || '–')}</p></div>`).join('')}</details>` : ''}</div>`;
-  $$('[data-topic]').forEach((b) => b.onclick = () => startSession({ topic: b.dataset.topic }));
+  $$('[data-topic]').forEach((b) => b.onclick = () => startSession({ topics: [b.dataset.topic] }));
   $$('[data-j]').forEach((ta) => ta.oninput = () => { S.journal[wkk] = Object.assign(S.journal[wkk] || {}, { [ta.dataset.j]: ta.value }); save(); });
 }
 
@@ -1551,26 +1896,27 @@ function viewSettings() {
   <p class="small muted">Strona internetowa nie może sama wysyłać przypomnień na iPhonie, kiedy jest zamknięta. Najpewniejsze są dwie drogi:</p>
   <label class="lbl">Godzina</label><input type="time" id="rt" value="${s.remind}">
   <a class="btn primary block" id="ics" style="margin-top:12px;text-decoration:none">📅 Dodaj codzienne przypomnienie do Kalendarza</a>
-  <p class="tiny muted" style="margin-top:6px">Codzienne wydarzenie z alarmem i linkiem do aplikacji.</p>
-  <details class="small" style="margin-top:8px"><summary><b>Albo: automatyzacja w aplikacji Skróty (otwiera apkę)</b></summary>
+  <details class="small" style="margin-top:8px"><summary><b>Albo: automatyzacja w aplikacji Skróty</b></summary>
   <p>1. Otwórz <b>Skróty</b> → <b>Automatyzacja</b> → <b>+</b> → <b>Pora dnia</b>.<br>2. Ustaw ${esc(s.remind)}, <b>Codziennie</b>, „Uruchom natychmiast”.<br>3. Akcja: <b>Pokaż powiadomienie</b> („Czas na włoski 🇮🇹”) albo <b>Otwórz URL</b> z adresem tej aplikacji:</p>
   <pre class="code">${esc(location.href.split('#')[0])}</pre></details></div>
   <div class="card"><h3>🔊 Głos i mówienie</h3>
   <label class="lbl">Głos lektora</label><select id="vc"><option value="">Automatycznie (włoski)</option>${voices.map((v) => `<option ${v.name === s.voice ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
-  ${!voices.length ? '<p class="tiny muted">Brak włoskich głosów? iPhone: Ustawienia → Dostępność → Treść mówiona → Głosy → Włoski (pobierz np. „Alice – rozszerzony”).</p>' : ''}
+  ${!voices.length ? '<p class="tiny muted">Brak włoskich głosów? iPhone: Ustawienia → Dostępność → Treść mówiona → Głosy → Włoski.</p>' : ''}
   <label class="lbl">Tempo mowy: <span id="rv">${s.rate}</span></label><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${s.rate}" style="width:100%">
   <button class="btn sm ghost" id="test" style="margin-top:8px">🔊 Test: „Ciao, come stai?”</button>
   <label class="lbl">Rozpoznawanie mowy</label>
   <div class="seg"><button data-sp="auto" class="${s.speech === 'auto' ? 'on' : ''}">🎤 w aplikacji</button><button data-sp="dictation" class="${s.speech === 'dictation' ? 'on' : ''}">⌨️ dyktowanie</button></div>
-  <p class="tiny muted" style="margin-top:6px">${SR ? 'Ta przeglądarka obsługuje rozpoznawanie mowy.' : 'Rozpoznawanie w aplikacji niedostępne – używaj 🎤 na klawiaturze (włoskiej).'} Jeśli mikrofon w aplikacji nie działa, wybierz „dyktowanie”.</p></div>
+  <p class="tiny muted" style="margin-top:6px">Jeśli mikrofon w aplikacji nie działa, wybierz „dyktowanie”.</p></div>
   <div class="card"><h3>🧩 Ćwiczenia w sesji</h3>
   <div class="row between list-item"><span>🕐 Godziny (generator)</span><label class="toggle"><input type="checkbox" id="gt" ${s.genTime ? 'checked' : ''}><span></span></label></div>
+  <div class="row between list-item"><span>✍️ Fiszki: wpisuję tłumaczenie przed sprawdzeniem</span><label class="toggle"><input type="checkbox" id="ft" ${s.flipType ? 'checked' : ''}><span></span></label></div>
+  <div class="row between list-item"><span>💪 Tryb trudny: wpisuję odpowiedź zamiast wybierać z opcji</span><label class="toggle"><input type="checkbox" id="hd" ${s.hard ? 'checked' : ''}><span></span></label></div>
   <div class="row between list-item"><span>🔢 Liczby (generator)</span><label class="toggle"><input type="checkbox" id="gn" ${s.genNum ? 'checked' : ''}><span></span></label></div></div>
   <div class="card"><h3>💾 Kopia zapasowa</h3><p class="small muted">Dane są tylko na tym telefonie. Rób kopię co jakiś czas (zdjęcia nie wchodzą do kopii).</p>
   <div class="row" style="gap:8px"><button class="btn grow sm" id="exp">⬇️ Pobierz kopię</button><button class="btn grow sm" id="cpy">📋 Kopiuj</button></div>
   <label class="lbl">Przywróć z kopii</label><input type="file" id="rst" accept=".json,application/json,text/plain">
   <button class="linkbtn" id="wipe" style="color:var(--red);margin-top:10px">Wyczyść wszystkie dane</button></div>
-  <p class="tiny muted center">Mój Włoski · wersja 1.0 · działa offline</p>`;
+  <p class="tiny muted center">Mój Włoski · wersja 2.0 · działa offline</p>`;
   $('#back').onclick = () => go('home');
   const num = (id, k, a, b) => $(id).onchange = (e) => { s[k] = clamp(parseInt(e.target.value, 10) || s[k], a, b); save(); };
   $('#nm').onchange = (e) => { s.name = e.target.value.trim(); save(); };
@@ -1582,23 +1928,23 @@ function viewSettings() {
   $('#test').onclick = () => speak('Ciao, come stai? Benissimo, grazie!');
   $$('[data-sp]').forEach((b) => b.onclick = () => { s.speech = b.dataset.sp; srBroken = false; save(); render(); });
   $('#gt').onchange = (e) => { s.genTime = e.target.checked; save(); }; $('#gn').onchange = (e) => { s.genNum = e.target.checked; save(); };
+  $('#ft').onchange = (e) => { s.flipType = e.target.checked; save(); }; $('#hd').onchange = (e) => { s.hard = e.target.checked; save(); };
   $('#exp').onclick = () => { const blob = new Blob([JSON.stringify(S)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `wloski-kopia-${dayKey()}.json`; document.body.appendChild(a); a.click(); a.remove(); };
   $('#cpy').onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(S)); toast('Skopiowano – wklej np. do Notatek'); } catch (e) { toast('Nie udało się skopiować'); } };
-  $('#rst').onchange = async (e) => { try { const d = JSON.parse(await e.target.files[0].text()); if (!d.cards) throw new Error('to nie jest kopia'); S = d; load2(); save(true); toast('Przywrócono ✓'); go('home'); } catch (err) { toast('Błąd: ' + err.message); } };
+  $('#rst').onchange = async (e) => { try { const d = JSON.parse(await e.target.files[0].text()); if (!d.cards) throw new Error('to nie jest kopia'); S = d; fixup(); save(true); toast('Przywrócono ✓'); go('home'); } catch (err) { toast('Błąd: ' + err.message); } };
   let armed = false; $('#wipe').onclick = (e) => { if (!armed) { armed = true; e.target.textContent = 'Na pewno? Stuknij ponownie – usunie cały postęp'; return; } localStorage.removeItem(KEY); S = null; load(); save(true); go('home'); };
 }
-function load2() { const d = defaults(); S.settings = Object.assign(d.settings, S.settings); S.skills = Object.assign(d.skills, S.skills); S.journal = S.journal || {}; S.days = S.days || {}; importPack(BUILTIN_PACK, { silent: true }); }
 
 // ---------- boot ----------
 function boot() {
   load();
   $$('#tabbar button').forEach((b) => b.onclick = () => go(b.dataset.t));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(true); });
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(() => {}); }
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   render();
 }
-window.__test = { numIt, timeForms, evaluate, norm, schedule, parseQuick, get S() { return S; } };
+window.__test = { numIt, timeForms, evaluate, evalPl, norm, schedule, parseQuick, get S() { return S; } };
 boot();
 </script>
 </body>
