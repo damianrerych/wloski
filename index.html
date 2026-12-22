@@ -170,11 +170,13 @@ pre.code{white-space:pre-wrap;padding:10px;display:block;max-height:220px;overfl
 // kind tematu: vocab = słownictwo, grammar = gramatyka, speak = mówienie
 // UWAGA: nowe karty dopisuj na KOŃCU listy tematu (identyfikatory kart zależą od kolejności).
 const W = (pairs) => pairs.map(([it, pl]) => ({ type: 'w', it, pl }));
+const PRON = ['io', 'tu', 'lui / lei', 'noi', 'voi', 'loro'];
+const CONJ = (rows) => rows.flatMap(([v, forms, g]) => forms.split(' ').map((f, i) => ({ type: 'c', c: `${PRON[i]} ___ (${v})`, a: f, h: g })));
 const PL = (rows, h) => rows.map(([s, p, pre]) => ({ type: 'c', c: `${s} → ${pre || 'due'} ___`, a: p, h }));
 
 const BUILTIN_PACK = {
   pack: 'start-a0',
-  version: 2,
+  version: 4,
   title: 'Start A0',
   topics: [
     {
@@ -812,6 +814,289 @@ Jak polskie „nazywam **się**”: przed czasownikiem stoi zaimek zwrotny.
         { type: 'say', it: 'Come stai? Oggi sto così così, sono stanco.', pl: 'Jak się masz? Dziś tak sobie, jestem zmęczony.' },
       ]),
     },
+    // ---------------- NOWE TEMATY (grudzień, 2) ----------------
+    {
+      id: 'casa', kind: 'vocab', name: 'Dom: pokoje i mieszkania', emoji: '🏠', lesson: 'La casa – Lessico (Loescher)',
+      notes: `## La casa
+- **camera** = pokój (nie aparat!) · **camera da letto** = sypialnia · **cameretta** = mały pokój, pokój dziecka
+- **monolocale / bilocale / trilocale** = mieszkanie 1- / 2- / 3-pokojowe (liczy się pokoje bez kuchni i łazienki)
+- **in** + pomieszczenie: sono **in** cucina, **in** bagno, **in** salotto (bez rodzajnika!)
+- **a** casa = w domu: sono **a** casa`,
+      cards: W([
+        ['la casa', 'dom'], ['l\'appartamento', 'mieszkanie'], ['la stanza', 'pokój, pomieszczenie'],
+        ['la camera da letto', 'sypialnia'], ['la camera matrimoniale', 'sypialnia małżeńska'], ['la cameretta', 'pokoik (dziecięcy)'],
+        ['la cucina', 'kuchnia'], ['la cucina abitabile', 'duża kuchnia z jadalnią'], ['il salotto', 'salon'],
+        ['il soggiorno', 'pokój dzienny'], ['il bagno con doccia', 'łazienka z prysznicem'], ['il bagno con vasca', 'łazienka z wanną'],
+        ['l\'ingresso', 'przedpokój, wejście'], ['il corridoio', 'korytarz'], ['lo studio', 'gabinet, pokój do pracy'],
+        ['il balcone', 'balkon'], ['la cabina armadio', 'garderoba'], ['l\'armadio a muro', 'szafa wnękowa'],
+        ['la porta', 'drzwi'], ['la finestra', 'okno'], ['il monolocale', 'kawalerka (1 pokój)'],
+        ['il bilocale', 'mieszkanie dwupokojowe'], ['il trilocale', 'mieszkanie trzypokojowe'], ['l\'attico', 'penthouse (ostatnie piętro)'],
+        ['la villa con giardino', 'willa z ogrodem'], ['la villetta a schiera', 'dom w zabudowie szeregowej'],
+      ]).concat([
+        { type: 'ch', q: 'Mieszkanie z dwoma pokojami to…', o: ['monolocale', 'bilocale', 'trilocale', 'attico'], a: 1 },
+        { type: 'ch', q: 'Mieszkanie na ostatnim piętrze, często z tarasem, to…', o: ['l\'attico', 'la villetta', 'il monolocale'], a: 0 },
+        { type: 'ch', q: '„La camera” po włosku to…', o: ['aparat', 'pokój', 'kamera'], a: 1 },
+        { type: 'c', c: 'Dormo nella camera da ___.', a: 'letto', pl: 'Śpię w sypialni.' },
+        { type: 'c', c: 'Cucino in ___.', a: 'cucina', pl: 'Gotuję w kuchni.' },
+        { type: 'say', it: 'Abito in un bilocale con un piccolo balcone.', pl: 'Mieszkam w dwupokojowym mieszkaniu z małym balkonem.' },
+        { type: 'say', it: 'La cucina è a destra dell\'ingresso.', pl: 'Kuchnia jest na prawo od wejścia.' },
+        { type: 'qa', q: 'Dove abiti? In un appartamento o in una casa?', pl: 'Gdzie mieszkasz? W mieszkaniu czy w domu?', m: 'Abito in un appartamento, è un trilocale.', keys: ['abito|vivo'] },
+        { type: 'qa', q: 'Quante stanze ha la tua casa?', pl: 'Ile pokoi ma twój dom/mieszkanie?', m: 'La mia casa ha tre stanze, una cucina e un bagno.', keys: ['ha|ci sono|sono'] },
+        { type: 'qa', q: 'Dov\'è la cucina?', pl: 'Gdzie jest kuchnia? (u ciebie)', m: 'La cucina è a destra dell\'ingresso.', keys: ['cucina|e'] },
+        { type: 'qa', q: 'Dov\'è il bagno?', pl: 'Gdzie jest łazienka? (u ciebie)', m: 'Il bagno è in fondo al corridoio.', keys: ['bagno|e'] },
+        { type: 'qa', q: 'Hai un balcone?', pl: 'Masz balkon?', m: 'Sì, ho un balcone. / No, non ho un balcone.', keys: ['ho'] },
+        // z notatek 17.12
+        { type: 'w', it: 'l\'entrata', pl: 'wejście' }, { type: 'w', it: 'l\'angolo cottura', pl: 'aneks kuchenny' },
+        { type: 'w', it: 'la vasca', pl: 'wanna' }, { type: 'w', it: 'il bagno', pl: 'łazienka' }, { type: 'w', it: 'la doccia', pl: 'prysznic' },
+        { type: 'w', it: 'torno a casa', pl: 'wracam do domu' },
+        { type: 'qa', q: 'Com\'è il tuo appartamento? Descrivilo.', pl: 'Jakie jest twoje mieszkanie? Opisz je. (praca domowa!)', m: 'Il mio appartamento è un trilocale. C\'è un ingresso, a destra c\'è la cucina e a sinistra c\'è il salotto. In fondo al corridoio ci sono il bagno e la camera da letto.', keys: ['c e|ci sono|ce|e un'] },
+        { type: 'say', it: 'Nel mio appartamento c\'è un angolo cottura, non una cucina abitabile.', pl: 'W moim mieszkaniu jest aneks kuchenny, a nie osobna kuchnia.' },
+        { type: 'say', it: 'In fondo a destra c\'è il bagno con la doccia.', pl: 'Na końcu po prawej jest łazienka z prysznicem.' },
+      ]),
+    },
+    {
+      id: 'mobili', kind: 'vocab', name: 'Meble i przedmioty w domu', emoji: '🛋️', lesson: 'La casa – Lessico · Dov\'è la palla',
+      notes: `## Pułapki
+- **la libreria** = regał na książki (i księgarnia)
+- **il tavolo** = stół · **il tavolino** = stolik (końcówka **-ino** = coś małego)
+- **il gabinetto** = toaleta, sedes · **il lavandino** = umywalka, zlew
+- **la TV** (czyt. „ti-wu”) – nieodmienne: le TV`,
+      cards: W([
+        ['il mobile', 'mebel'], ['il divano', 'kanapa'], ['la poltrona', 'fotel'], ['la TV', 'telewizor'],
+        ['la libreria', 'regał na książki'], ['il tappeto', 'dywan'], ['il tavolo', 'stół'], ['il tavolino', 'stolik'],
+        ['la sedia', 'krzesło'], ['il frigorifero', 'lodówka'], ['la pianta', 'roślina'], ['la scrivania', 'biurko'],
+        ['il lavandino', 'umywalka, zlew'], ['il gabinetto', 'toaleta, sedes'], ['il letto', 'łóżko'],
+        ['il letto matrimoniale', 'łóżko małżeńskie'], ['il comodino', 'szafka nocna'], ['il cuscino', 'poduszka'],
+        ['l\'armadio', 'szafa'], ['la tenda', 'zasłona'], ['la lampada', 'lampa'],
+        ['il piatto', 'talerz'], ['il bicchiere', 'szklanka'], ['la forchetta', 'widelec'], ['il coltello', 'nóż'],
+        ['il cucchiaio', 'łyżka'], ['il cesto', 'kosz'], ['la frutta', 'owoce'], ['la mela', 'jabłko'],
+        ['la pera', 'gruszka'], ['l\'arancia', 'pomarańcza'], ['la palla', 'piłka'], ['la scatola', 'pudełko'],
+      ]).concat([
+        { type: 'c', c: 'In salotto ci sono un divano e due ___.', a: 'poltrone', pl: 'W salonie są kanapa i dwa fotele.', h: 'la poltrona → l.mn.' },
+        { type: 'c', c: 'Il latte è nel ___.', a: 'frigorifero', pl: 'Mleko jest w lodówce.' },
+        { type: 'c', c: 'Lavoro alla ___.', a: 'scrivania', pl: 'Pracuję przy biurku.' },
+        { type: 'c', c: 'Accanto al letto c\'è il ___.', a: 'comodino', pl: 'Obok łóżka jest szafka nocna.' },
+        { type: 'say', it: 'In camera da letto ci sono un letto matrimoniale, due comodini e un armadio.', pl: 'W sypialni są łóżko małżeńskie, dwie szafki nocne i szafa.' },
+        { type: 'qa', q: 'Che cosa c\'è nel tuo salotto?', pl: 'Co jest w twoim salonie?', m: 'Nel mio salotto ci sono un divano, una TV e un tappeto.', keys: ['c e|ci sono|ce'] },
+        // z notatek 17.12
+        { type: 'w', it: 'i mobili', pl: 'meble' }, { type: 'w', it: 'il mobile della cucina', pl: 'szafka kuchenna, meble kuchenne' },
+        { type: 'w', it: 'il bidè', pl: 'bidet' }, { type: 'w', it: 'lavare', pl: 'myć' }, { type: 'w', it: 'i letti', pl: 'łóżka' },
+        { type: 'w', it: 'le tende', pl: 'zasłony' }, { type: 'w', it: 'il cane', pl: 'pies' }, { type: 'w', it: 'il cesto con la frutta', pl: 'kosz z owocami' },
+      ]),
+    },
+    {
+      id: 'luogo', kind: 'grammar', name: 'Gdzie to jest? Określenia miejsca', emoji: '📍', lesson: 'Dov\'è la palla – espressioni di luogo',
+      notes: `## Dov'è…? – Gdzie jest…?
+- **Dov'è** + l.poj.: Dov'è la palla? · **Dove sono** + l.mn.: Dove sono le chiavi?
+- **C'è** (jest, znajduje się) + l.poj. · **Ci sono** (są) + l.mn.: Sul tavolo **c'è** un piatto. Nel cesto **ci sono** una mela e una pera.
+## Określenia miejsca
+- **sopra** – na, nad · **sotto** – pod
+- **dentro** – w środku · **fuori** – na zewnątrz
+- **davanti (a)** – przed · **dietro (a)** – za
+- **a destra (di)** – na prawo od · **a sinistra (di)** – na lewo od
+- **vicino (a)** – blisko · **lontano (da)** – daleko od
+- **tra / fra** – między · **in fondo (a)** – na końcu, w głębi
+## Z jakim przyimkiem?
+- **a destra / a sinistra + DI**: a destra **del** piatto (di + il = del)
+- **davanti / vicino / in fondo + A**: davanti **al** piatto, vicino **alla** finestra, in fondo **al** corridoio
+- **lontano + DA**: lontano **dal** centro
+- **sopra, sotto, dentro, dietro** – zwykle prosto + rodzajnik: sopra **il** tavolo, sotto **il** letto, dietro **la** tenda
+- **tra** + A **e** B: tra il divano **e** la poltrona
+## Przykład z ćwiczenia
+Il piatto è **sopra** il tavolo. A **destra** del piatto ci sono un coltello e un cucchiaio. A **sinistra** del piatto c'è una forchetta. **Davanti** al piatto c'è un bicchiere d'acqua.`,
+      cards: W([
+        ['sopra', 'na, nad'], ['sotto', 'pod'], ['dentro', 'w środku'], ['fuori', 'na zewnątrz'],
+        ['davanti a', 'przed'], ['dietro', 'za'], ['a destra di', 'na prawo od'], ['a sinistra di', 'na lewo od'],
+        ['vicino a', 'blisko'], ['lontano da', 'daleko od'], ['tra / fra', 'między'], ['in fondo a', 'na końcu, w głębi'],
+        ['dov\'è…?', 'gdzie jest…?'], ['dove sono…?', 'gdzie są…?'], ['c\'è', 'jest, znajduje się'], ['ci sono', 'są, znajdują się'],
+      ]).concat([
+        { type: 'c', c: 'Il piatto è ___ il tavolo.', a: 'sopra', o: ['sopra', 'sotto', 'dentro'], pl: 'Talerz jest na stole.' },
+        { type: 'c', c: 'A ___ del piatto ci sono un coltello e un cucchiaio.', a: 'destra', o: ['destra', 'dietro', 'sotto'], pl: 'Na prawo od talerza są nóż i łyżka.' },
+        { type: 'c', c: 'A ___ del piatto c\'è una forchetta.', a: 'sinistra', o: ['sinistra', 'dentro', 'fuori'], pl: 'Na lewo od talerza jest widelec.' },
+        { type: 'c', c: '___ al piatto c\'è un bicchiere d\'acqua.', a: 'davanti', o: ['davanti', 'sopra', 'dentro'], pl: 'Przed talerzem jest szklanka wody.', h: '… + al' },
+        { type: 'c', c: '___ il tavolo, a destra, c\'è un cesto.', a: 'sopra', o: ['sopra', 'dietro', 'fuori'], pl: 'Na stole, po prawej, jest kosz.' },
+        { type: 'c', c: '___ il cesto ci sono un kiwi, un\'arancia, una pera e una mela.', a: 'dentro', o: ['dentro', 'davanti', 'sotto'], pl: 'W koszu są kiwi, pomarańcza, gruszka i jabłko.' },
+        { type: 'c', c: '___ il tavolo c\'è un cane.', a: 'sotto', o: ['sotto', 'sopra', 'tra'], pl: 'Pod stołem jest pies.' },
+        { type: 'c', c: 'Vicino al tavolo c\'è una tenda, ___ la tenda c\'è una finestra.', a: 'dietro', o: ['dietro', 'davanti', 'dentro'], pl: 'Obok stołu jest zasłona, za zasłoną jest okno.' },
+        { type: 'c', c: 'La palla è ___ la scatola.', a: 'dentro', h: 'w środku', pl: 'Piłka jest w pudełku.' },
+        { type: 'c', c: 'La palla è ___ la scatola.', a: 'fuori', h: 'na zewnątrz' , pl: 'Piłka jest poza pudełkiem.' },
+        { type: 'c', c: 'La palla è ___ le due scatole.', a: 'tra', h: 'między', pl: 'Piłka jest między dwoma pudełkami.' },
+        { type: 'c', c: 'La palla è lontano ___ scatola.', a: 'dalla', h: 'lontano + da + la', pl: 'Piłka jest daleko od pudełka.' },
+        { type: 'c', c: 'La palla è vicino ___ scatola.', a: 'alla', h: 'vicino + a + la', pl: 'Piłka jest blisko pudełka.' },
+        { type: 'c', c: 'Il bagno è in fondo ___ corridoio.', a: 'al', h: 'in fondo + a + il', pl: 'Łazienka jest na końcu korytarza.' },
+        { type: 'c', c: 'Sul tavolo ___ un piatto.', a: 'c\'è', h: 'c\'è / ci sono', pl: 'Na stole jest talerz.' },
+        { type: 'c', c: 'Nel cesto ___ quattro frutti.', a: 'ci sono', h: 'c\'è / ci sono', pl: 'W koszu są cztery owoce.' },
+        { type: 'c', c: 'In salotto ___ un divano e due poltrone.', a: 'ci sono', h: 'c\'è / ci sono', pl: 'W salonie są kanapa i dwa fotele.' },
+        { type: 'c', c: '___ le chiavi? – Sul tavolo.', a: 'dove sono', h: 'dov\'è / dove sono', pl: 'Gdzie są klucze? – Na stole.' },
+        { type: 'say', it: 'Il piatto è sopra il tavolo e il cane è sotto il tavolo.', pl: 'Talerz jest na stole, a pies pod stołem.' },
+        { type: 'say', it: 'A destra del piatto ci sono un coltello e un cucchiaio.', pl: 'Na prawo od talerza są nóż i łyżka.' },
+        { type: 'qa', q: 'Dov\'è il tuo telefono adesso?', pl: 'Gdzie jest teraz twój telefon?', m: 'Il mio telefono è sopra il tavolo.', keys: ['sopra|sotto|dentro|vicino|davanti|dietro|destra|sinistra|sul|nel|in'] },
+        { type: 'qa', q: 'Che cosa c\'è sopra il tuo tavolo?', pl: 'Co jest na twoim stole?', m: 'Sopra il mio tavolo c\'è un computer.', keys: ['c e|ci sono|ce'] },
+        { type: 'w', it: 'in fondo a destra', pl: 'na końcu po prawej' },
+      ]),
+    },
+    {
+      id: 'preposizioni', kind: 'grammar', name: 'Przyimki ściągnięte (al, nel, sul…)', emoji: '🔗', lesson: 'La casa – scheda esercizi',
+      notes: `## Przyimek + rodzajnik = jedno słowo
+Przyimki **a, di, da, in, su** łączą się z rodzajnikiem określonym:
+- **a** + il = **al** · a + la = **alla** · a + l' = **all'** · a + i = **ai** · a + gli = **agli** · a + le = **alle** · a + lo = **allo**
+- **di** + il = **del** · della · dell' · **dei** · **degli** · delle · dello
+- **da** + il = **dal** · dalla · dall' · dai · dagli · dalle · dallo
+- **in** + il = **nel** · nella · nell' · **nei** · **negli** · nelle · nello  (in → ne-)
+- **su** + il = **sul** · sulla · sull' · sui · sugli · sulle · sullo
+## Jak to zapamiętać
+Weź rodzajnik i dodaj z przodu: **a-**, **de-**, **da-**, **ne-**, **su-**. Przed rodzajnikiem na „l” podwajasz l: a + la = a**ll**a, in + lo = ne**ll**o. Wyjątek: il → **-l** (al, del, nel, sul).
+## Przykłady
+- Il latte è **nel** frigorifero. · Il libro è **sulla** scrivania. · Vado **dal** medico. · La chiave **della** porta. · Ci vediamo **alle** otto.`,
+      cards: [
+        ['a + il', 'al'], ['a + la', 'alla'], ['a + l\'', 'all\''], ['a + le', 'alle'], ['a + i', 'ai'],
+        ['di + il', 'del'], ['di + la', 'della'], ['di + l\'', 'dell\''], ['di + i', 'dei'], ['di + gli', 'degli'],
+        ['in + il', 'nel'], ['in + la', 'nella'], ['in + l\'', 'nell\''], ['su + il', 'sul'], ['su + la', 'sulla'],
+        ['da + il', 'dal'], ['da + la', 'dalla'],
+      ].map(([q, a]) => ({ type: 'c', c: `${q} = ___`, a, h: 'przyimek + rodzajnik' })).concat([
+        { type: 'c', c: 'Il latte è ___ frigorifero.', a: 'nel', h: 'in + il', pl: 'Mleko jest w lodówce.' },
+        { type: 'c', c: 'Il libro è ___ scrivania.', a: 'sulla', h: 'su + la', pl: 'Książka jest na biurku.' },
+        { type: 'c', c: 'Vado ___ medico.', a: 'dal', h: 'da + il', pl: 'Idę do lekarza.' },
+        { type: 'c', c: 'Il bagno è ___ ingresso, a destra.', a: 'nell\'', h: 'in + l\'', pl: 'Łazienka jest w przedpokoju, po prawej.' },
+        { type: 'c', c: 'Ci vediamo ___ otto.', a: 'alle', h: 'a + le', pl: 'Widzimy się o ósmej.' },
+        { type: 'c', c: 'La chiave ___ porta.', a: 'della', h: 'di + la', pl: 'Klucz do drzwi.' },
+        { type: 'c', c: 'Il gatto dorme ___ divano.', a: 'sul', h: 'su + il', pl: 'Kot śpi na kanapie.' },
+        { type: 'c', c: 'Compro ___ libri.', a: 'dei', h: 'di + i', pl: 'Kupuję (kilka) książek.' },
+      ]),
+    },
+    // ---------------- Lekcja 5 + czasowniki (grudzień, 3) ----------------
+    {
+      id: 'tempo-libero', kind: 'vocab', name: 'Czas wolny (Lekcja 5)', emoji: '🚴', lesson: 'Lekcja 5 · notatki',
+      notes: `## Mi piace / Ti piace – lubię / lubisz
+- dosłownie „podoba mi się”: **mi piace** + bezokolicznik lub rzecz w l.poj.: mi piace **leggere**, mi piace **il cinema**
+- rzecz w l.mn. → **mi piacciono**: mi piacciono **i film** italiani
+- przeczenie: **non** mi piace · pytanie: **ti piace** nuotare?
+- **Che cosa fai nel tempo libero?** – Co robisz w wolnym czasie?
+## Uwaga na znaczenie
+- **giocare** – grać w grę / bawić się (giocare a calcio, a tennis)
+- **suonare** – grać na instrumencie (suonare la chitarra)
+- **andare in bicicletta** – jeździć na rowerze · **andare a fare un giro** – iść się przejść / przejechać
+## Wymowa
+**ci** = „czi”: **ci**nema, pis**ci**na (sz-czi → „sz”: piscina = „piszina”), bi**ci**cletta = „biczikletta”`,
+      cards: W([
+        ['il tempo libero', 'czas wolny'], ['giocare', 'grać (w grę), bawić się'], ['uscire', 'wychodzić'],
+        ['correre', 'biegać'], ['nuotare', 'pływać'], ['suonare', 'grać na instrumencie'], ['fare', 'robić'],
+        ['leggere', 'czytać'], ['ascoltare la musica', 'słuchać muzyki'], ['andare in bicicletta', 'jeździć na rowerze'],
+        ['andare a fare un giro', 'iść się przejść, zrobić rundkę'], ['il cinema', 'kino'], ['la piscina', 'basen'],
+        ['la bicicletta', 'rower'], ['mi piace', 'lubię (podoba mi się)'], ['non mi piace', 'nie lubię'],
+        ['ti piace?', 'lubisz?'], ['che cosa fai nel tempo libero?', 'co robisz w wolnym czasie?'],
+        ['vincere', 'wygrywać'], ['ridere', 'śmiać się'], ['piangere', 'płakać'], ['cadere', 'upadać'],
+        ['chiedere', 'pytać, prosić'], ['perdere', 'tracić, przegrywać, gubić'], ['ma', 'ale'],
+        ['giocare a calcio', 'grać w piłkę nożną'], ['suonare la chitarra', 'grać na gitarze'],
+      ]).concat([
+        { type: 'c', c: 'Mi ___ leggere.', a: 'piace', pl: 'Lubię czytać.' },
+        { type: 'c', c: 'Non mi ___ correre.', a: 'piace', pl: 'Nie lubię biegać.', h: 'nie: piaci!' },
+        { type: 'c', c: '___ piace il cinema?', a: 'ti', pl: 'Lubisz kino?' },
+        { type: 'c', c: 'Mi ___ i film italiani.', a: 'piacciono', pl: 'Lubię włoskie filmy.', h: 'l.mn.' },
+        { type: 'c', c: 'Il sabato vado in ___.', a: 'piscina', pl: 'W sobotę chodzę na basen.' },
+        { type: 'c', c: 'Mario ___ la chitarra.', a: 'suona', pl: 'Mario gra na gitarze.', h: 'suonare / giocare?' },
+        { type: 'c', c: 'I bambini ___ a calcio.', a: 'giocano', pl: 'Dzieci grają w piłkę.', h: 'suonare / giocare?' },
+        { type: 'qa', q: 'Che cosa fai nel tempo libero?', pl: 'Co robisz w wolnym czasie?', m: 'Nel tempo libero leggo, nuoto e vado in bicicletta.', keys: ['leggo|nuoto|corro|vado|gioco|suono|ascolto|esco|guardo|faccio'] },
+        { type: 'qa', q: 'Ti piace nuotare?', pl: 'Lubisz pływać?', m: 'Sì, mi piace nuotare. / No, non mi piace nuotare.', keys: ['piace'] },
+        { type: 'qa', q: 'Ti piace il cinema?', pl: 'Lubisz kino?', m: 'Sì, mi piace molto il cinema.', keys: ['piace'] },
+        { type: 'qa', q: 'Suoni uno strumento?', pl: 'Grasz na jakimś instrumencie?', m: 'No, non suono nessuno strumento. / Sì, suono il pianoforte.', keys: ['suono'] },
+        { type: 'qa', q: 'Esci stasera?', pl: 'Wychodzisz dziś wieczorem?', m: 'Sì, esco con gli amici. / No, stasera resto a casa.', keys: ['esco|resto|sto'] },
+        { type: 'say', it: 'Nel tempo libero mi piace andare in bicicletta e nuotare in piscina.', pl: 'W wolnym czasie lubię jeździć na rowerze i pływać na basenie.' },
+        { type: 'say', it: 'Andiamo a fare un giro in centro?', pl: 'Idziemy się przejść po centrum?' },
+      ]),
+    },
+    {
+      id: 'verbi-ere-ire', kind: 'grammar', name: 'Odmiana: II grupa (-ERE) i III grupa (-IRE)', emoji: '📐', lesson: 'Lekcja 5 · notatki',
+      notes: `## Zasada
+Odcinasz końcówkę bezokolicznika (**-ere / -ire**) i dodajesz końcówkę osoby.
+## II grupa: -ERE (prendere – brać)
+- io prend**o** · tu prend**i** · lui/lei prend**e**
+- noi prend**iamo** · voi prend**ete** · loro prend**ono**
+## III grupa: -IRE (partire – wyjeżdżać)
+- io part**o** · tu part**i** · lui/lei part**e**
+- noi part**iamo** · voi part**ite** · loro part**ono**
+## Porównanie – różni się tylko „voi”
+- I (-are): abit**ate** · II (-ere): prend**ete** · III (-ire): part**ite**
+- **noi** zawsze **-iamo** (nie „-iemo”!)
+## Wymowa – litera się nie zmienia, dźwięk TAK
+- le**gg**o = „leggo” (twarde g), ale le**gg**i, le**gg**e = „ledżi, ledże”
+- vin**c**o = „winko”, ale vin**c**i, vin**c**e = „winczi, wincze”
+- pian**g**o = „piango”, ale pian**g**i = „piandżi”
+To ta sama zasada co w wymowie: **c/g + e/i** zmiękcza.
+## Nieregularny: USCIRE – wychodzić
+- io **esco** · tu **esci** · lui **esce** · noi **usciamo** · voi **uscite** · loro **escono**
+- „u” zostaje tylko w formach noi i voi (i w bezokoliczniku).
+## I grupa – uwaga na -CARE / -GARE
+- giocare: io gioco, tu gio**ch**i, noi gio**ch**iamo (h zachowuje twarde „k”)`,
+      cards: W([
+        ['prendere', 'brać'], ['leggere', 'czytać'], ['perdere', 'tracić, gubić'], ['chiedere', 'pytać'],
+        ['vedere', 'widzieć'], ['cadere', 'upadać'], ['ridere', 'śmiać się'], ['piangere', 'płakać'],
+        ['vincere', 'wygrywać'], ['correre', 'biegać'], ['scrivere', 'pisać'], ['vivere', 'żyć, mieszkać'],
+        ['partire', 'wyjeżdżać'], ['dormire', 'spać'], ['sentire', 'czuć, słyszeć'], ['aprire', 'otwierać'],
+        ['uscire', 'wychodzić (nieregularny)'],
+        ['io prendo', 'ja biorę'], ['tu prendi', 'ty bierzesz'], ['lui prende', 'on bierze'],
+        ['noi prendiamo', 'my bierzemy'], ['voi prendete', 'wy bierzecie'], ['loro prendono', 'oni biorą'],
+        ['io parto', 'ja wyjeżdżam'], ['tu parti', 'ty wyjeżdżasz'], ['lui parte', 'on wyjeżdża'],
+        ['noi partiamo', 'my wyjeżdżamy'], ['voi partite', 'wy wyjeżdżacie'], ['loro partono', 'oni wyjeżdżają'],
+        ['io esco', 'ja wychodzę'], ['tu esci', 'ty wychodzisz'], ['lui esce', 'on wychodzi'],
+        ['noi usciamo', 'my wychodzimy'], ['voi uscite', 'wy wychodzicie'], ['loro escono', 'oni wychodzą'],
+      ]).concat([
+        { type: 'ch', q: 'Końcówka „noi” we wszystkich grupach to…', o: ['-emo', '-iamo', '-iemo', '-amo'], a: 1 },
+        { type: 'ch', q: 'Która forma „voi” należy do III grupy (-ire)?', o: ['prendete', 'partite', 'parlate'], a: 1 },
+        { type: 'ch', q: 'Jak czytamy „leggi”?', o: ['leggi (twarde g)', 'ledżi', 'leki'], a: 1 },
+        { type: 'ch', q: '„Io ___” (uscire)', o: ['usco', 'esco', 'esce'], a: 1 },
+        { type: 'say', it: 'Io leggo, tu leggi, lui legge.', pl: 'Ja czytam, ty czytasz, on czyta. (uwaga na wymowę!)' },
+        { type: 'say', it: 'Io vinco, tu vinci, lui vince.', pl: 'Ja wygrywam, ty wygrywasz, on wygrywa.' },
+      ]),
+    },
+    {
+      id: 'esercizi-verbi', kind: 'grammar', name: 'Ćwiczenia: odmiana czasowników', emoji: '🏋️', lesson: 'Lekcja 5 · ćwiczenia',
+      notes: `## Jak ćwiczyć
+Wpisz właściwą formę czasownika z nawiasu. Podpowiedź pokazuje grupę.
+- **-are**: -o, -i, -a, -iamo, -ate, -ano
+- **-ere**: -o, -i, -e, -iamo, -ete, -ono
+- **-ire**: -o, -i, -e, -iamo, -ite, -ono
+- nieregularne: **uscire** (esco…), **essere**, **avere**, **stare**
+Pełne wyjaśnienie: temat „Odmiana: II grupa (-ERE) i III grupa (-IRE)”.`,
+      cards: CONJ([
+        ['prendere', 'prendo prendi prende prendiamo prendete prendono', 'II -ere'],
+        ['leggere', 'leggo leggi legge leggiamo leggete leggono', 'II -ere'],
+        ['chiedere', 'chiedo chiedi chiede chiediamo chiedete chiedono', 'II -ere'],
+        ['vincere', 'vinco vinci vince vinciamo vincete vincono', 'II -ere'],
+        ['piangere', 'piango piangi piange piangiamo piangete piangono', 'II -ere'],
+        ['correre', 'corro corri corre corriamo correte corrono', 'II -ere'],
+        ['vedere', 'vedo vedi vede vediamo vedete vedono', 'II -ere'],
+        ['ridere', 'rido ridi ride ridiamo ridete ridono', 'II -ere'],
+        ['partire', 'parto parti parte partiamo partite partono', 'III -ire'],
+        ['dormire', 'dormo dormi dorme dormiamo dormite dormono', 'III -ire'],
+        ['sentire', 'sento senti sente sentiamo sentite sentono', 'III -ire'],
+        ['aprire', 'apro apri apre apriamo aprite aprono', 'III -ire'],
+        ['uscire', 'esco esci esce usciamo uscite escono', 'nieregularny'],
+        ['giocare', 'gioco giochi gioca giochiamo giocate giocano', 'I -are (+h)'],
+        ['nuotare', 'nuoto nuoti nuota nuotiamo nuotate nuotano', 'I -are'],
+        ['suonare', 'suono suoni suona suoniamo suonate suonano', 'I -are'],
+      ]).concat([
+        { type: 'c', c: 'Io ___ un libro ogni settimana. (leggere)', a: 'leggo', pl: 'Czytam książkę co tydzień.' },
+        { type: 'c', c: 'Tu ___ sempre a carte! (vincere)', a: 'vinci', pl: 'Zawsze wygrywasz w karty!' },
+        { type: 'c', c: 'Il bambino ___ perché è stanco. (piangere)', a: 'piange', pl: 'Dziecko płacze, bo jest zmęczone.' },
+        { type: 'c', c: 'Noi ___ il treno alle otto. (prendere)', a: 'prendiamo', pl: 'Jedziemy pociągiem o ósmej.' },
+        { type: 'c', c: 'Voi ___ domani per Roma? (partire)', a: 'partite', pl: 'Wyjeżdżacie jutro do Rzymu?' },
+        { type: 'c', c: 'Loro ___ con gli amici il sabato. (uscire)', a: 'escono', pl: 'Oni wychodzą z przyjaciółmi w sobotę.' },
+        { type: 'c', c: 'Io ___ stasera? No, resto a casa. (uscire)', a: 'esco', pl: 'Wychodzę dziś wieczorem? Nie, zostaję w domu.' },
+        { type: 'c', c: 'Lei ___ la finestra. (aprire)', a: 'apre', pl: 'Ona otwiera okno.' },
+        { type: 'c', c: 'Voi ___ la televisione? (vedere)', a: 'vedete', pl: 'Oglądacie telewizję?' },
+        { type: 'c', c: 'Noi ___ nel parco la mattina. (correre)', a: 'corriamo', pl: 'Biegamy rano w parku.' },
+        { type: 'c', c: 'Tu ___ a tennis? (giocare)', a: 'giochi', pl: 'Grasz w tenisa?', h: '-care → +h' },
+        { type: 'c', c: 'Loro ___ otto ore. (dormire)', a: 'dormono', pl: 'Oni śpią osiem godzin.' },
+        { type: 'c', c: 'Io ___ freddo. (sentire)', a: 'sento', pl: 'Czuję zimno.' },
+        { type: 'c', c: 'Perché ___? (tu, ridere)', a: 'ridi', pl: 'Dlaczego się śmiejesz?' },
+        { type: 'c', c: 'Lui ___ la chitarra molto bene. (suonare)', a: 'suona', pl: 'On bardzo dobrze gra na gitarze.' },
+        { type: 'c', c: 'Voi ___ in piscina? (nuotare)', a: 'nuotate', pl: 'Pływacie na basenie?' },
+        { type: 'qa', q: 'A che ora esci di casa la mattina?', pl: 'O której wychodzisz rano z domu?', m: 'Esco di casa alle otto.', keys: ['esco'] },
+        { type: 'qa', q: 'Quante ore dormi?', pl: 'Ile godzin śpisz?', m: 'Dormo sette ore.', keys: ['dormo'] },
+        { type: 'qa', q: 'Che cosa leggi?', pl: 'Co czytasz?', m: 'Leggo un libro italiano.', keys: ['leggo'] },
+      ]),
+    },
   ],
 };
 </script>
@@ -1007,7 +1292,7 @@ function speak(text, slow) {
   if (!('speechSynthesis' in window)) { toast('Ta przeglądarka nie czyta tekstu na głos'); return; }
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text).replace(/_{2,}/g, '…').replace(/\s*\/\s*/g, ', ').replace(/→/g, ','));
+    const u = new SpeechSynthesisUtterance(String(text).replace(/_{2,}/g, '…').replace(/\s*\/\s*/g, ', ').replace(/→/g, ',').replace(/\(.*?\)/g, ''));
     u.lang = 'it-IT';
     const v = voices.find((x) => x.name === S.settings.voice) || voices.find((x) => /enhanced|premium|alice|federica/i.test(x.name)) || voices[0];
     if (v) u.voice = v;
@@ -1049,17 +1334,75 @@ const idb = {
   del(id) { return this.tx('readwrite', (s) => s.delete(id)); },
   async byTopic(tid) { const all = await this.tx('readonly', (s) => s.getAll()); return (all || []).filter((f) => f.topic === tid).sort((a, b) => a.at - b.at); },
 };
-function shrinkImage(file) {
+// Pliki zapisujemy jako tekst (data URL), bo iOS bywa zawodny przy zapisie obiektów Blob w IndexedDB.
+function readAsDataURL(file) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error || new Error('nie można odczytać pliku')); r.readAsDataURL(file); });
+}
+function imageToDataURL(file) {
   return new Promise((res) => {
     const url = URL.createObjectURL(file); const img = new Image();
-    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => { URL.revokeObjectURL(url); res(b || file); }, 'image/jpeg', 0.78); };
-    img.onerror = () => res(file); img.src = url;
+    img.onload = () => {
+      try {
+        const k = Math.min(1, 1600 / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round((img.naturalWidth || img.width) * k)); c.height = Math.max(1, Math.round((img.naturalHeight || img.height) * k));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.8));
+      } catch (e) { URL.revokeObjectURL(url); res(null); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); res(null); }; img.src = url;
   });
 }
 async function addFiles(tid, files) {
-  let n = 0;
-  for (const f of files) { const blob = f.type.startsWith('image/') ? await shrinkImage(f) : f; try { await idb.put({ id: uid(), topic: tid, name: f.name, type: f.type || blob.type, blob, at: Date.now() }); n++; } catch (e) { toast('Nie udało się zapisać pliku'); } }
+  let n = 0; const errs = [];
+  for (const f of files) {
+    try {
+      const isImg = (f.type || '').startsWith('image/') || /\.(jpe?g|png|heic|heif|webp|gif)$/i.test(f.name || '');
+      const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '');
+      if (!isImg && !isPdf) { errs.push(`${f.name}: obsługiwane są zdjęcia i PDF`); continue; }
+      if (f.size > 40 * 1024 * 1024) { errs.push(`${f.name}: plik jest za duży (max 40 MB)`); continue; }
+      let data = isImg ? await imageToDataURL(f) : null;
+      const type = isImg && data ? 'image/jpeg' : isPdf ? 'application/pdf' : (f.type || 'image/jpeg');
+      if (!data) data = await readAsDataURL(f);
+      await idb.put({ id: uid(), topic: tid, name: f.name || (isPdf ? 'dokument.pdf' : 'zdjęcie.jpg'), type, data, size: f.size, at: Date.now() });
+      n++;
+    } catch (e) { errs.push(`${f.name || 'plik'}: ${e && e.message ? e.message : 'błąd zapisu'}`); }
+  }
+  if (errs.length) toast('Nie dodano: ' + errs.join('; '), 5000);
   return n;
+}
+const fileSrc = (f) => f.data || (f.blob ? URL.createObjectURL(f.blob) : '');
+function dataURLtoBytes(d) { const b = atob(d.split(',')[1]); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+let pdfLib = null;
+function loadPdfJs() {
+  if (pdfLib) return Promise.resolve(pdfLib);
+  return new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = 'pdf.min.js';
+    sc.onload = () => { if (!window.pdfjsLib) return rej(new Error('brak pdf.js')); window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js'; pdfLib = window.pdfjsLib; res(pdfLib); };
+    sc.onerror = () => rej(new Error('nie można wczytać przeglądarki PDF')); document.head.appendChild(sc);
+  });
+}
+async function renderPdfInto(el, f) {
+  try {
+    const lib = await loadPdfJs();
+    const bytes = f.data ? dataURLtoBytes(f.data) : new Uint8Array(await f.blob.arrayBuffer());
+    const doc = await lib.getDocument({ data: bytes }).promise;
+    el.innerHTML = `<div class="tiny muted">${doc.numPages} str.</div>`;
+    const w = Math.min(el.clientWidth || 360, 900);
+    for (let i = 1; i <= doc.numPages; i++) {
+      const page = await doc.getPage(i); const vp0 = page.getViewport({ scale: 1 }); const scale = (w / vp0.width) * Math.min(2, window.devicePixelRatio || 1);
+      const vp = page.getViewport({ scale }); const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.style.width = '100%'; c.style.borderRadius = '8px'; c.style.marginTop = '8px'; c.style.background = '#fff';
+      el.appendChild(c); await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      if (!document.body.contains(el)) break;
+    }
+  } catch (e) {
+    el.innerHTML = `<p class="small muted">Nie udało się pokazać PDF (${esc(e.message || e)}).</p><iframe src="${fileSrc(f)}" style="width:100%;height:70vh;border:0;border-radius:8px;background:#fff"></iframe>`;
+  }
+}
+function pickFiles(onFiles) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,application/pdf,.pdf'; inp.multiple = true;
+  inp.style.cssText = 'position:fixed;left:-1000px;top:0;opacity:0;width:1px;height:1px';
+  document.body.appendChild(inp);
+  inp.onchange = async () => { const files = [...(inp.files || [])]; inp.remove(); if (files.length) await onFiles(files); };
+  inp.click();
 }
 
 // ---------- time tracking ----------
@@ -1699,7 +2042,7 @@ function viewTopic() {
   <div class="row" style="margin-top:12px"><button class="btn primary grow" id="pr">Ćwicz ten temat ▶</button></div>
   <div class="row between card"><div><b>Temat opanowany</b><div class="small muted">Wyłącz cały temat z codziennych powtórek</div></div><label class="toggle"><input type="checkbox" id="tm" ${t.mastered ? 'checked' : ''}><span></span></label></div>
   ${t.notes ? `<div class="card notes"><h3>📖 Zasady / ściąga</h3>${md(t.notes)}</div>` : ''}
-  <div class="card"><div class="row between"><h3>📷 Materiały z lekcji</h3><label class="btn sm">+ Dodaj<input type="file" id="fu" accept="image/*,application/pdf" multiple hidden></label></div>
+  <div class="card"><div class="row between"><h3>📷 Materiały z lekcji</h3><button class="btn sm" id="fu">📷 + Dodaj</button></div>
   <div class="thumbs" id="th" style="margin-top:10px"><div class="small muted">Ładowanie…</div></div></div>
   <div class="card"><div class="row between"><h3>Karty (${cs.length})</h3><button class="btn sm" id="addc">+ Dodaj</button></div>${cs.map(cardRow).join('')}</div>
   <div class="row" style="gap:8px"><button class="btn ghost grow sm" id="ren">Edytuj temat</button><button class="btn ghost grow sm" id="dl" style="color:var(--red)">Usuń temat</button></div>`;
@@ -1715,19 +2058,23 @@ function viewTopic() {
   let armed = false; $('#dl').onclick = (e) => { if (!armed) { armed = true; e.target.textContent = 'Na pewno? Stuknij ponownie'; return; }
     cs.forEach((c) => delete S.cards[c.id]); delete S.topics[t.id]; S.order = S.order.filter((x) => x !== t.id); S.focus = S.focus.filter((x) => x !== t.id); save(); go('library'); };
   wireCardRows();
-  $('#fu').onchange = async (e) => { const n = await addFiles(t.id, [...e.target.files]); toast(`Dodano ${n} plik(ów)`); renderThumbs(t.id); };
+  $('#fu').onclick = () => pickFiles(async (files) => { $('#th').innerHTML = '<div class="small muted">Zapisuję…</div>'; const n = await addFiles(t.id, files); if (n) toast(`Dodano ${n} plik(ów) ✓`); renderThumbs(t.id); });
   renderThumbs(t.id);
 }
 async function renderThumbs(tid) {
   const el = $('#th'); if (!el) return;
-  let files = []; try { files = await idb.byTopic(tid); } catch (e) { el.innerHTML = '<div class="small muted">Pamięć plików niedostępna w tej przeglądarce.</div>'; return; }
+  let files = []; try { files = await idb.byTopic(tid); } catch (e) { el.innerHTML = '<div class="small muted">Pamięć plików niedostępna w tej przeglądarce (' + esc(e && e.message || '') + ').</div>'; return; }
   if (!files.length) { el.innerHTML = '<div class="small muted" style="grid-column:1/-1">Dodaj zdjęcia notatek z tablicy albo PDF-y z lekcji — będą zawsze pod ręką, także offline.</div>'; return; }
-  el.innerHTML = files.map((f) => f.type.startsWith('image/') ? `<img data-f="${f.id}" src="${URL.createObjectURL(f.blob)}" alt="">` : `<div class="pdf" data-f="${f.id}">📄</div>`).join('');
+  el.innerHTML = files.map((f) => f.type.startsWith('image/') ? `<img data-f="${f.id}" src="${fileSrc(f)}" alt="">` : `<div class="pdf" data-f="${f.id}" style="flex-direction:column;font-size:28px">📄<span class="tiny" style="font-size:10px;padding:0 4px;text-align:center;overflow:hidden;max-height:2.6em">${esc(f.name || 'PDF')}</span></div>`).join('');
   $$('[data-f]', el).forEach((x) => x.onclick = () => {
-    const f = files.find((y) => y.id === x.dataset.f); const url = URL.createObjectURL(f.blob);
-    modal(`<div class="row between"><b class="small">${esc(f.name || '')}</b><button class="icon-btn" id="x">✕</button></div>
-    ${f.type.startsWith('image/') ? `<img src="${url}" style="margin-top:10px">` : `<p><a class="btn block" href="${url}" target="_blank" rel="noopener">Otwórz PDF</a></p>`}
-    <button class="linkbtn" id="rm" style="color:var(--red)">Usuń plik</button>`, (m) => { $('#x', m).onclick = () => m.remove(); $('#rm', m).onclick = async () => { await idb.del(f.id); m.remove(); renderThumbs(tid); }; });
+    const f = files.find((y) => y.id === x.dataset.f); const isImg = f.type.startsWith('image/');
+    modal(`<div class="row between"><b class="small" style="word-break:break-all">${esc(f.name || '')}</b><button class="icon-btn" id="x">✕</button></div>
+    ${isImg ? `<img src="${fileSrc(f)}" style="margin-top:10px;width:100%">` : `<div id="pdfv" style="margin-top:10px"><div class="small muted">Wczytuję PDF…</div></div>`}
+    <button class="linkbtn" id="rm" style="color:var(--red);margin-top:10px">Usuń plik</button>`, (m) => {
+      $('#x', m).onclick = () => m.remove();
+      let armed = false; $('#rm', m).onclick = async (e) => { if (!armed) { armed = true; e.target.textContent = 'Na pewno? Stuknij ponownie'; return; } await idb.del(f.id); m.remove(); renderThumbs(tid); };
+      if (!isImg) renderPdfInto($('#pdfv', m), f);
+    });
   });
 }
 function md(s) {
